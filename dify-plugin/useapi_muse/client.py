@@ -154,12 +154,12 @@ def describe_error(status: int, body: Any, headers: Any = None) -> str:
     if status == 429:
         if "video limit" in low and low.startswith("all "):
             return (
-                f"Every connected Muse account reached Muse's video limit for the last 24 hours (429), so nothing was made.{later} "
+                f"Every connected Muse account reached Muse's video limit for the last 7 days (429), so nothing was made.{later} "
                 f"Image jobs still work.{detail}"
             )
         if "video limit" in low:
             return (
-                f"The Muse account reached Muse's video limit for the last 24 hours (429), so nothing was made.{later} "
+                f"The Muse account reached Muse's video limit for the last 7 days (429), so nothing was made.{later} "
                 f"Image jobs still work. Run the video on another account, or leave the email empty.{detail}"
             )
         if "maxjobs" in low or "maximum number of jobs" in low:

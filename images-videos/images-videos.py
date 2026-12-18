@@ -18,7 +18,8 @@ audio_N names an input or an earlier step, and the script passes that file's ass
 
 Every finished step is saved to output/muse_state.json, so running the script again continues where it stopped
 instead of spending your Muse allowance on the finished steps again. On the free Muse plan the full run used
-8 percent of the weekly allowance in our test (3 videos at 2 to 3 percent each, the images 0 percent) and took 7.5 minutes.
+8 percent of the weekly allowance in our October 2026 test (3 videos at 2 to 3 percent each, the images 0 percent) and took 7.5 minutes.
+Since December 2026 a video uses 5 to 10 percent of the free plan's week.
 
 Installation Instructions:
 ==========================
@@ -387,10 +388,10 @@ def execute(email, prompts_file, only):
     quota = account.get('quota') or {}
     print(f"👤 {email}: plan {quota.get('tier', '?')}, {quota.get('percentUsed', '?')}% of the weekly allowance used, "
           f"resets {quota.get('resetsAt', '?')}")
-    print(f'   This run makes {images} image(s) and {videos} video(s). On the free plan that is about {images + videos * 3}% at most.')
+    print(f'   This run makes {images} image(s) and {videos} video(s). On the free plan that is about {images + videos * 10}% at most.')
     if quota.get('quotaStatus') and quota['quotaStatus'] != 'SUFFICIENT':
         fail(f"Muse reports the allowance as {quota['quotaStatus']}. It resets at {quota.get('resetsAt')}")
-    if quota.get('tier') == 'HATCH_FREE' and (quota.get('percentUsed') or 0) + images + videos * 3 > 100:
+    if quota.get('tier') == 'HATCH_FREE' and (quota.get('percentUsed') or 0) + images + videos * 10 > 100:
         print(f"⚠️  The run may not fit in what is left this week. Finished steps are kept: run again after {quota.get('resetsAt')}.",
               file=sys.stderr)
 

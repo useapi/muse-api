@@ -363,7 +363,7 @@ const execute = async (opts) => {
         fail(`Account ${opts.email} needs attention: ${account.health}. See https://useapi.net/docs/start-here/setup-muse`);
     const { quota } = account;
     console.log(`${opts.email}: plan ${quota?.tier ?? '?'}, ${quota?.percentUsed ?? '?'}% of the weekly allowance used, resets ${quota?.resetsAt ?? '?'}`);
-    console.log(`This Short makes ${opts.scenes} video(s). On the free plan a video uses 2 to 3% of the week, the chats about 0%.`);
+    console.log(`This Short makes ${opts.scenes} video(s). On the free plan a video uses 5 to 10% of the week, the chats about 0%.`);
     if (quota?.quotaStatus && quota.quotaStatus != 'SUFFICIENT')
         fail(`Muse reports the allowance as ${quota.quotaStatus}. It resets at ${quota.resetsAt}`);
 

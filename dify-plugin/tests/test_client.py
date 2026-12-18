@@ -71,7 +71,7 @@ ASSET = "user:12345-email:6578616d706c6540676d61696c2e636f6d-video:media-generat
         (
             429,
             {
-                "error": "Account example@gmail.com reached Muse's video limit for the last 24 hours.",
+                "error": "Account example@gmail.com reached Muse's video limit for the last 7 days.",
                 "code": 429,
                 "retryAt": "2026-10-23T14:12:00.000Z",
             },
@@ -80,7 +80,7 @@ ASSET = "user:12345-email:6578616d706c6540676d61696c2e636f6d-video:media-generat
         (
             429,
             {
-                "error": "All 3 accounts reached Muse's video limit for the last 24 hours. Video jobs try the first one again after 2026-10-23T14:12:00.000Z",
+                "error": "All 3 accounts reached Muse's video limit for the last 7 days. Video jobs try the first one again after 2026-10-23T14:12:00.000Z",
                 "code": 429,
                 "retryAt": "2026-10-23T14:12:00.000Z",
             },

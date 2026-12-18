@@ -18,7 +18,8 @@ audio_N names an input or an earlier step, and the script passes that file's ass
 
 Every finished step is saved to output/muse_state.json, so running the script again continues where it stopped
 instead of spending your Muse allowance on the finished steps again. On the free Muse plan the full run used
-8 percent of the weekly allowance in our test (3 videos at 2 to 3 percent each, the images 0 percent) and took 7.5 minutes.
+8 percent of the weekly allowance in our October 2026 test (3 videos at 2 to 3 percent each, the images 0 percent) and took 7.5 minutes.
+// Since December 2026 a video uses 5 to 10 percent of the free plan's week.
 
 Installation Instructions:
 ==========================
@@ -327,10 +328,10 @@ const execute = async (email, promptsFile, only) => {
         fail(`Account ${email} needs attention: ${account.health}. See https://useapi.net/docs/start-here/setup-muse`);
     const { quota } = account;
     console.log(`👤 ${email}: plan ${quota?.tier ?? '?'}, ${quota?.percentUsed ?? '?'}% of the weekly allowance used, resets ${quota?.resetsAt ?? '?'}`);
-    console.log(`   This run makes ${images} image(s) and ${videos} video(s). On the free plan that is about ${images + videos * 3}% at most.`);
+    console.log(`   This run makes ${images} image(s) and ${videos} video(s). On the free plan that is about ${images + videos * 10}% at most.`);
     if (quota?.quotaStatus && quota.quotaStatus != 'SUFFICIENT')
         fail(`Muse reports the allowance as ${quota.quotaStatus}. It resets at ${quota.resetsAt}`);
-    if (quota?.tier == 'HATCH_FREE' && quota.percentUsed + images + videos * 3 > 100)
+    if (quota?.tier == 'HATCH_FREE' && quota.percentUsed + images + videos * 10 > 100)
         console.warn(`⚠️  The run may not fit in what is left this week. Finished steps are kept: run again after ${quota.resetsAt}.`);
 
     // Step 1 — upload the inputs the chosen steps use, pinned to EMAIL: all inputs of one job must live on the

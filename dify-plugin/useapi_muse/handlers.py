@@ -469,7 +469,7 @@ def job_failure_text(job: dict[str, Any]) -> str:
             "The account's weekly Muse allowance is used up (412). It counts again after the reset time: 'Get Muse account usage' shows it."
         )
     elif code == 429 and (retry_at or "video limit" in low):
-        line = "Nothing was made (429): the account reached Muse's video limit for the last 24 hours. Image jobs still work. " + (
+        line = "Nothing was made (429): the account reached Muse's video limit for the last 7 days. Image jobs still work. " + (
             f"Video jobs try this account again after {retry_at}."
             if retry_at
             else "Run it again now: video jobs go to your other accounts."

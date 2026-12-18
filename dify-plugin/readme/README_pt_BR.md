@@ -15,10 +15,10 @@ O Muse mede o uso de cada conta por semana. Jobs e chats usam a cota da conta em
 | Plano do Muse | Preço | Cota semanal |
 |---|---|---|
 | Free | US$ 0 | não divulgada |
-| Power | US$ 20/mês | 500 milhões de tokens do Muse |
-| Maximum | US$ 100/mês | 3 bilhões de tokens do Muse |
+| Power | US$ 16/mês | 500 milhões de tokens do Muse |
+| Maximum | US$ 80/mês | 3 bilhões de tokens do Muse |
 
-Fonte: Meta, [About Muse subscriptions](https://www.meta.com/help/subscriptions/1021145227643680/), novembro de 2026, como listado na [configuração do Muse](https://useapi.net/docs/start-here/setup-muse#usage-limits) da useapi.net. A disponibilidade pode variar por região. Nos testes da useapi.net, no plano gratuito um vídeo usou de 2 a 3 por cento da cota semanal e uma imagem de 0 a 1 por cento; a Meta não divulga o custo por job. **Ver uso da conta do Muse** mostra quanto foi usado e quando renova. A tabela mostra só o plano do Muse. A assinatura da useapi.net (US$ 15/mês) é à parte.
+Fonte: a lista de planos do próprio Muse (muse.ai, Configurações, Upgrade), dezembro de 2026, como listado na [configuração do Muse](https://useapi.net/docs/start-here/setup-muse#usage-limits) da useapi.net. A disponibilidade pode variar por região. No plano gratuito um vídeo usa de 5 a 10 por cento da cota semanal (cerca de 10 a 20 vídeos por semana) e uma imagem de 0 a 1 por cento; a Meta não divulga o custo por job nem um número de vídeos. **Ver uso da conta do Muse** mostra quanto foi usado e quando renova. A tabela mostra só o plano do Muse. A assinatura da useapi.net (US$ 15/mês) é à parte.
 
 ## Início rápido
 
@@ -39,7 +39,7 @@ O plugin se conecta só a `https://api.useapi.net/v1/muse`, com o token no cabe�
 
 Cada assinatura da useapi.net permite adicionar 3 contas do Muse, do mesmo jeito que a primeira ([Setup Muse](https://useapi.net/docs/start-here/setup-muse)). **Listar contas do Muse** mostra a saúde, o plano e o uso semanal de cada conta, e **Listar jobs em execução** mostra quantos slots de job cada uma usa.
 
-**Como a conta é escolhida.** Com o e-mail vazio e um job sem arquivos de entrada, a useapi.net envia o job a uma conta saudável, com cota restante e um slot livre (`maxJobs`, 10 por padrão). Um job de vídeo também evita a conta que atingiu o limite de vídeos de 24 horas do Muse. Uma conta com a cota semanal esgotada fica de fora até renovar.
+**Como a conta é escolhida.** Com o e-mail vazio e um job sem arquivos de entrada, a useapi.net envia o job a uma conta saudável, com cota restante e um slot livre (`maxJobs`, 10 por padrão). Um job de vídeo também evita a conta que atingiu o limite de vídeos dos últimos 7 dias do Muse. Uma conta com a cota semanal esgotada fica de fora até renovar.
 
 **As entradas fixam a conta.** Um arquivo enviado por você, ou feito pelo Muse, fica em uma conta do Muse, e todas as entradas de um job ou chat precisam estar na mesma conta. Por isso um pedido com IDs de entrada roda na conta deles, e os arquivos anexados são enviados para essa conta. Um chat continua na conta em que começou: siga com o `chat_id`.
 
@@ -78,7 +78,7 @@ Saídas: texto legível (o que o agente lê), JSON, arquivos (acima de 150 MB n�
 - **Limite de 600 segundos do Dify.** As ferramentas de geração enviam o job, consultam a cada 10 segundos e retornam depois de 120 segundos para imagens e 180 para vídeos, por padrão. Se o job não terminou, retornam o `jobid`: use **Ver status do job**. Em um workflow, a "Espera máxima" vai até 420 segundos. Os registros de jobs ficam 7 dias.
 - **Tempo.** Nos testes da useapi.net uma imagem levou de 20 a 60 segundos e um vídeo de 60 a 140.
 - **Slots de job.** Cada conta do Muse roda no máximo `maxJobs` jobs ao mesmo tempo (10 por padrão). Chats e envios não ocupam slot.
-- **Limite de vídeos.** Além da cota semanal, o Muse limita os vídeos de uma conta nas últimas 24 horas. A conta então fica uma hora sem jobs de vídeo; jobs de imagem continuam.
+- **Limite de vídeos.** Além da cota semanal, o Muse limita os vídeos de uma conta nos últimos 7 dias. A conta então fica sem jobs de vídeo até o horário que o Muse informa; jobs de imagem continuam.
 - **Pedidos de permissão.** Antes de algumas ações, como compartilhar dados com um site, o agente pede permissão. O chat retorna `waiting_for_approval` com um `approval_id`: responda com **Responder a um pedido de permissão do Muse** antes de expirar.
 
 ## Solução de problemas
@@ -93,7 +93,7 @@ Saídas: texto legível (o que o agente lê), JSON, arquivos (acima de 150 MB n�
 | 409 | O Muse diz que a conta já fez esse pedido, então nada foi feito. Ou um pedido de permissão já foi respondido. | Mude o prompt, ou use outra conta. |
 | 410 | O job expirou. | Os registros de jobs ficam 7 dias. |
 | 412 | A cota semanal do Muse acabou na conta (ou em todas). | Espere a renovação (veja **Ver uso da conta do Muse**), ou conecte outra conta. |
-| 429 | Todos os slots estão ocupados, o Muse está limitando a conta por um minuto, ou a conta atingiu o limite de vídeos de 24 horas. | Tente de novo após o horário da mensagem, ou deixe o e-mail vazio para outra conta assumir. |
+| 429 | Todos os slots estão ocupados, o Muse está limitando a conta por um minuto, ou a conta atingiu o limite de vídeos dos últimos 7 dias. | Tente de novo após o horário da mensagem, ou deixe o e-mail vazio para outra conta assumir. |
 | 502, 504 | O Muse respondeu com erro ou não terminou a tempo. O arquivo pode ter sido feito. | Confira **Ver status do job** ou **Listar chats do Muse** antes de rodar de novo. |
 | 503 | Não foi possível falar com o Muse, ou ele falhou desta vez. | Rode de novo: o mesmo prompt costuma funcionar na próxima. |
 | 596 | A conta precisa de atenção: a Meta pede uma verificação de segurança, ou o Muse recusou um novo login. Ou o Muse tirou o computador da conta. | Entre uma vez em muse.ai no navegador e adicione a conta de novo com o [Setup Muse](https://useapi.net/docs/start-here/setup-muse). Se o Muse tirou o computador da conta, peça ao suporte do Muse para restaurá-lo e depois adicione a conta de novo. |

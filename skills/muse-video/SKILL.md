@@ -53,16 +53,16 @@ scripts/video.sh "Edit video_1: replace the rider with the woman from image_1, k
 
 ## Costs (the weekly Muse allowance)
 
-Muse meters each account per week, as a whole percent used. `scripts/account.sh` reads it live: `quota.tier` (`HATCH_FREE` is the free plan), `quota.percentUsed`, `quota.resetsAt`. On the free plan, in useapi.net's tests:
+Muse meters each account per week, as a whole percent used. `scripts/account.sh` reads it live: `quota.tier` (`HATCH_FREE` is the free plan), `quota.percentUsed`, `quota.resetsAt`. On the free plan (December 2026; Muse publishes no number of videos):
 
 | Request | Used of the week (free plan) |
 |---|---|
-| A video (`video.sh`, `generate.sh video`) | 2 to 3 percent |
+| A video (`video.sh`, `generate.sh video`) | 5 to 10 percent |
 | An image (`image.sh`, `generate.sh image`) | 0 to 1 percent |
 | Upload, download, reading a job or the account | nothing |
 | A failed job (`503`, `403` refusal) | nothing made |
 
-Paid Muse plans (Power $20 or Maximum $100 a month, as of November 2026) have larger allowances. When it runs out, a job on that account answers `412` until `resetsAt`. useapi.net itself charges nothing per image or video (one $15/month subscription covers every useapi.net API). Tell the user the cost before more than two or three videos.
+Paid Muse plans (Power $16 or Maximum $80 a month, as of December 2026) have larger allowances. When it runs out, a job on that account answers `412` until `resetsAt`. useapi.net itself charges nothing per image or video (one $15/month subscription covers every useapi.net API). Tell the user the cost before more than two or three videos.
 
 ## Writing prompts that work
 

@@ -67,7 +67,7 @@ From the test run that made the Tambora Short on October 16, 2026:
 | Three clips, side by side | POST /jobs/video | 75, 75 and 87 s |
 | Join | POST /chats | 20 s |
 
-So a Short takes about 2 to 3 minutes. The chats use about 0 percent of the weekly allowance. That run was on a paid Muse plan, where the four videos of the test session moved the weekly reading by 2 points in all (Muse reports whole percents). On the free plan a video uses 2 to 3 percent of the week, so a three-scene Short uses about 6 to 9 percent there.
+So a Short takes about 2 to 3 minutes. The chats use about 0 percent of the weekly allowance. That run was on a paid Muse plan, where the four videos of the test session moved the weekly reading by 2 points in all (Muse reports whole percents). On the free plan a video uses 5 to 10 percent of the week (December 2026), so a three-scene Short uses about 15 to 30 percent there.
 
 ## prompts.json
 

@@ -477,7 +477,7 @@ tool(
         "Muse で約 10 秒の音声付き動画を作成：テキストから、写真を動かす（セリフも話せます）、画像の人物で動画を編集。",
         "Gera um vídeo de cerca de 10 segundos com som no Muse: a partir de texto, animando uma foto (ela pode falar uma fala) ou editando um vídeo com pessoas das suas imagens.",
     ),
-    "Generate one Muse video, about 10 seconds, about 720p, with sound. Modes: text to video (no inputs); image to video and talking photos (image_1 plus a quoted line in the prompt); video to video edits (video_1, e.g. swap a person for someone from image_1). Inputs: up to 9 images, 3 videos and 3 audio files, named image_N, video_N, audio_N in the prompt. Uses 2 to 3 percent of the free plan's weekly Muse allowance. Waits up to max_wait (default 180 s; videos take 60 to 140 s), else returns a jobid for get_job.",
+    "Generate one Muse video, about 10 seconds, about 720p, with sound. Modes: text to video (no inputs); image to video and talking photos (image_1 plus a quoted line in the prompt); video to video edits (video_1, e.g. swap a person for someone from image_1). Inputs: up to 9 images, 3 videos and 3 audio files, named image_N, video_N, audio_N in the prompt. Uses 5 to 10 percent of the free plan's weekly Muse allowance. Waits up to max_wait (default 180 s; videos take 60 to 140 s), else returns a jobid for get_job.",
     [
         PROMPT("video"),
         ASPECT(ASPECT_VIDEO, "video"),

@@ -293,7 +293,7 @@ def test_file_type_from_extension_when_mime_is_missing():
         (
             {
                 "code": 429,
-                "message": "Account john@gmail.com reached Muse's video limit for the last 24 hours, nothing was made (Muse said: limit). "
+                "message": "Account john@gmail.com reached Muse's video limit for the last 7 days, nothing was made (Muse said: limit). "
                 "Run it again now: video jobs go to your other accounts, and this one sits out until 2026-10-23T14:12:00.000Z",
             },
             "Run it again now: video jobs go to your other accounts.",

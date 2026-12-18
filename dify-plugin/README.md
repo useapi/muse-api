@@ -15,10 +15,10 @@ Muse meters each account weekly. Jobs and chats use the allowance of the account
 | Muse plan | Price | Weekly allowance |
 |---|---|---|
 | Free | $0 | not published |
-| Power | $20/month | 500 million Muse tokens |
-| Maximum | $100/month | 3 billion Muse tokens |
+| Power | $16/month | 500 million Muse tokens |
+| Maximum | $80/month | 3 billion Muse tokens |
 
-Source: Meta, [About Muse subscriptions](https://www.meta.com/help/subscriptions/1021145227643680/), November 2026, as listed in the useapi.net [Muse setup](https://useapi.net/docs/start-here/setup-muse?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin#usage-limits). Availability can differ by region. On the free plan, a video used 2 to 3 percent of the weekly allowance in useapi.net's tests and an image 0 to 1 percent; Meta does not publish per-job costs. **Get Muse account usage** shows how much is used and when it resets. The table shows the Muse plan only. The useapi.net subscription ($15/month) is separate.
+Source: Muse's own plan list (muse.ai, Settings, Upgrade), December 2026, as listed in the useapi.net [Muse setup](https://useapi.net/docs/start-here/setup-muse?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin#usage-limits). Availability can differ by region. On the free plan a video uses 5 to 10 percent of the weekly allowance (about 10 to 20 videos a week) and an image 0 to 1 percent; Meta publishes no per-job cost and no number of videos. **Get Muse account usage** shows how much is used and when it resets. The table shows the Muse plan only. The useapi.net subscription ($15/month) is separate.
 
 ## Quick start
 
@@ -43,7 +43,7 @@ The plugin connects only to `https://api.useapi.net/v1/muse`, with the token in 
 
 Each useapi.net subscription can add 3 Muse accounts. Add each one the same way as the first, with [Setup Muse](https://useapi.net/docs/start-here/setup-muse?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin). **List Muse accounts** then shows each account's health, plan and weekly usage, and **List running jobs** shows how many job slots each one uses.
 
-**How the account is picked.** When the email is empty and a job has no input files, useapi.net sends it to a healthy account with allowance left and a free job slot (`maxJobs`, 10 by default). A video job also skips an account that reached Muse's video limit for the last 24 hours. An account whose weekly allowance is used up is skipped until it resets.
+**How the account is picked.** When the email is empty and a job has no input files, useapi.net sends it to a healthy account with allowance left and a free job slot (`maxJobs`, 10 by default). A video job also skips an account that reached Muse's video limit for the last 7 days. An account whose weekly allowance is used up is skipped until it resets.
 
 **Inputs pin the account.** A file you uploaded, or one Muse made, lives on one Muse account, and all inputs of one job or chat must be on the same account. So a request with input asset ids runs on their account. Files you attach to a tool are uploaded to the account of the other ids in that request. A chat stays on the account it started on: continue it with its `chat_id`.
 
@@ -132,7 +132,7 @@ Then ask, for example: "Research three facts about paper boats, write them as a 
 - **Dify's 600-second limit.** A Dify plugin call ends after 600 seconds (`PLUGIN_MAX_EXECUTION_TIMEOUT`). So the generation tools submit the job, poll it every 10 seconds and return after 120 seconds for images and 180 for videos by default. If the job is not done, they return its `jobid`: call **Get job status** with it. In a workflow you can raise "Maximum wait" up to 420 seconds. The job keeps running after the call returns, and job records are kept for 7 days.
 - **Timing.** In useapi.net's tests an image took 20 to 60 seconds and a video 60 to 140. A chat answer depends on what Muse does; a running answer comes back with its `chat_id` for **Get Muse chat**.
 - **Job slots.** Each Muse account runs at most `maxJobs` jobs at once (10 by default, 1 to 50, set at useapi.net). Chats and uploads take no slot.
-- **Video limit.** Besides the weekly allowance, Muse limits the videos an account makes over the last 24 hours. Video jobs then skip that account for an hour; image jobs still work.
+- **Video limit.** Besides the weekly allowance, Muse limits the videos an account makes over the last 7 days. Video jobs then skip that account until the time Muse gives; image jobs still work.
 - **Permission requests.** Before some actions, such as sharing information with a website, the agent asks. The chat returns `waiting_for_approval` with an `approval_id`: answer with **Answer a Muse permission request** before it expires. The plugin answers once (`allow_once`) or denies (`deny`); to allow a site for good, answer "always" in muse.ai.
 - **Attached files.** Images, video, audio, PDF, plain text and Markdown are attached as they are. An HTML document is attached as plain text (`.html.txt`); use **Download a Muse file** with the PDF format for a PDF version. SVG and unknown types are attached as opaque `.bin` files.
 
@@ -148,7 +148,7 @@ Then ask, for example: "Research three facts about paper boats, write them as a 
 | 409 | Muse says the account already made this request, so nothing was made. Or a permission request was already answered. | Change the prompt, or run it on another account. |
 | 410 | The job has expired. | Job records are kept for 7 days. |
 | 412 | The weekly Muse allowance is used up on the account (or on every account). | Wait for the reset (see **Get Muse account usage**), or connect another account. |
-| 429 | Every job slot is busy, Muse is limiting the account for a minute, or the account reached Muse's 24-hour video limit. | Retry after the time in the message, or leave the email empty so another account takes it. |
+| 429 | Every job slot is busy, Muse is limiting the account for a minute, or the account reached Muse's video limit for the last 7 days. | Retry after the time in the message, or leave the email empty so another account takes it. |
 | 502, 504 | Muse answered with an error, or did not finish in time. The job may still have made the file. | Check **Get job status** or **List Muse chats** before running it again. |
 | 503 | Muse could not be reached, or failed to make it this time. | Run it again: the same prompt usually works on the next try. |
 | 596 | The account needs attention: Meta asks for a security check, or Muse refused to sign it in again. Or Muse took the account's computer away. | Sign in once at muse.ai, then add the account again with [Setup Muse](https://useapi.net/docs/start-here/setup-muse). If Muse took the account's computer away, ask Muse support to restore it, then add the account again. |

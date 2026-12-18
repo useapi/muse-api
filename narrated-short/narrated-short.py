@@ -446,7 +446,7 @@ def execute(opts):
         fail(f"Account {email} needs attention: {account['health']}. See https://useapi.net/docs/start-here/setup-muse")
     quota = account.get('quota') or {}
     log(f"{email}: plan {quota.get('tier', '?')}, {quota.get('percentUsed', '?')}% of the weekly allowance used, resets {quota.get('resetsAt', '?')}")
-    log(f"This Short makes {opts['scenes']} video(s). On the free plan a video uses 2 to 3% of the week, the chats about 0%.")
+    log(f"This Short makes {opts['scenes']} video(s). On the free plan a video uses 5 to 10% of the week, the chats about 0%.")
     if quota.get('quotaStatus') and quota['quotaStatus'] != 'SUFFICIENT':
         fail(f"Muse reports the allowance as {quota['quotaStatus']}. It resets at {quota.get('resetsAt')}")
 
