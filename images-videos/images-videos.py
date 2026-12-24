@@ -2,7 +2,7 @@
 
 Script version 1.0, October 12, 2026
 
-Script to make images and 10-second videos with sound with Meta's Muse agent using the Muse API by useapi.net
+Script to make images and videos with sound with Meta's Muse agent using the Muse API by useapi.net
 
 Runs the pipeline of the tutorial https://useapi.net/docs/articles/muse-images-videos
 1. Uploads the tutorial's five photos with POST /assets: a motorcycle, a rider, a beach, an old portrait, a second rider.

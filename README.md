@@ -2,11 +2,17 @@
 
 English · [中文](#中文说明) · [日本語](#日本語の説明) · [Português](#sobre-este-repositório) · [Tiếng Việt](#về-repo-này) · [Bahasa Indonesia](#tentang-repo-ini) · [ไทย](#เกี่ยวกับ-repo-นี้)
 
-Runnable examples for the [Muse API](https://useapi.net/docs/api-muse-v1?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api): make images and 10-second videos with sound using Muse (muse.ai), Meta's AI agent, through a REST API that runs on your [Muse subscription](https://www.meta.com/help/subscriptions/1021145227643680/): Free, Power $16 or Maximum $80 a month (as of December 2026). Combine up to 9 photos into one picture, restore and colorize old photos, animate a still with spoken dialogue, and replace a person in a video. Every file Muse makes is an asset id the next job takes as an input, so edits chain with no downloads or re-uploads.
+Runnable examples for the [Muse API](https://useapi.net/docs/api-muse-v1?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api): make images and videos of up to 30 seconds with sound using Muse (muse.ai), Meta's AI agent, through a REST API that runs on your [Muse subscription](https://www.meta.com/help/subscriptions/1021145227643680/): Free, Power $16 or Maximum $80 a month (as of December 2026). Combine up to 9 photos into one picture, restore and colorize old photos, animate a still with spoken dialogue, and replace a person in a video. Every file Muse makes is an asset id the next job takes as an input, so edits chain with no downloads or re-uploads.
 
 [![Three photos turned into one picture with the Muse API: a woman with pink hair and tattoos rides a vintage motorcycle on the beach by the Golden Gate Bridge](https://media.useapi.net/articles/2026-10-12-muse-api-zh/muse-cover.jpg)](https://useapi.net/docs/articles/muse-images-videos?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api)
 
 Demo on YouTube: [Meta Muse API Demo: Images, Talking Photos, Video with Sound, Chat & MCP (third-party, useapi.net)](https://www.youtube.com/watch?v=OMUGbfRIO5E)
+
+**New in December 2026**
+
+- December 24: videos of up to 30 seconds from one request. Say the length in the prompt: [how to ask for a longer video](https://useapi.net/docs/api-muse-v1/post-muse-jobs-video?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api#ask-for-a-longer-video), [three sample videos with their prompts](https://useapi.net/blog/261224m?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api).
+
+[![A frame of a 30-second Christmas film made with one request to the Muse API: a rider on a white reindeer and a blue-violet creature](https://media.useapi.net/blog/2026-12-24-muse-30-second-videos/muse-video-2-great-christmas-heist-30s-720p-poster.jpg)](https://useapi.net/blog/261224m?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api)
 
 | Example | What it does | Tutorial | Tutorial date |
 |---|---|---|---|
@@ -131,18 +137,18 @@ The labels are in English, Simplified Chinese, Japanese and Brazilian Portuguese
 
 <!-- Official API figures in these answers, re-read 2026-12-23: https://dev.meta.ai/docs/models and https://dev.meta.ai/docs/pricing-rate-limits (Muse Image $0.01 per image; muse-video-2.0 $0.08 per second of generated and of input video, 4 to 30 seconds, 720p; no API for the Muse agent). Plans: https://www.meta.com/help/subscriptions/1021145227643680/ (Free, Power $16, Maximum $80 a month, December 2026). Regions: Meta newsroom (Japan 2026-10-23, Singapore 2026-10-27, Australia 2026-11-17). Allowance and video limit on the free plan: the same figures as https://useapi.net/docs/api-muse-v1, read 2026-12-24. -->
 
-- **Is there a Meta Muse video API?** Yes, through useapi.net: the useapi.net Muse API makes 10-second videos with sound and spoken dialogue, images, photo edits, person swaps and live chat with the Muse agent, on your Muse subscription, over REST or MCP. Meta's official [Model API](https://dev.meta.ai/docs/models) sells the Muse Image model at $0.01 per image and the Muse Video model at $0.08 per second, so a 10-second video costs $0.80 (as of December 2026). It has no API for the Muse agent at muse.ai. Through useapi.net you use that agent on your own Muse plan, the free one included. [Is There a Meta Muse Video API?](https://useapi.net/docs/articles/meta-muse-video-api?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) compares the options.
-- **How much does it cost?** Through useapi.net, an image or a video has no price of its own: it uses the weekly allowance of your Muse subscription, and the free plan works. On the free plan a video uses 5 to 10 percent of the week and an image 0 to 1 percent, but Muse has a separate video limit that usually comes first, after about 7 to 14 videos a week (our estimate, Muse publishes no number), and a paid plan gets a bigger allowance ([usage limits](https://useapi.net/docs/api-muse-v1?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api#usage-limits)). On Meta's official Model API a 10-second Muse video costs $0.80 (as of December 2026).
+- **Is there a Meta Muse video API?** Yes, through useapi.net: the useapi.net Muse API makes videos of up to 30 seconds with sound and spoken dialogue, images, photo edits, person swaps and live chat with the Muse agent, on your Muse subscription, over REST or MCP. Meta's official [Model API](https://dev.meta.ai/docs/models) sells the Muse Image model at $0.01 per image and the Muse Video model at $0.08 per second, so a 10-second video costs $0.80 (as of December 2026). It has no API for the Muse agent at muse.ai. Through useapi.net you use that agent on your own Muse plan, the free one included. [Is There a Meta Muse Video API?](https://useapi.net/docs/articles/meta-muse-video-api?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) compares the options.
+- **How much does it cost?** Through useapi.net, an image or a video has no price of its own: it uses the weekly allowance of your Muse subscription, and the free plan works. On the free plan a 10-second video usually uses 5 to 10 percent of the week and an image 0 to 1 percent. A longer video uses more: 30 seconds take about three times as much as 10. Muse also has a separate video limit that usually comes first, after about 7 to 14 videos of 10 seconds a week (our estimate, Muse publishes no number), and a paid plan gets a bigger allowance ([usage limits](https://useapi.net/docs/api-muse-v1?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api#usage-limits)). On Meta's official Model API a 10-second Muse video costs $0.80 (as of December 2026).
 - **Is there a Muse API key?** Through useapi.net, one useapi.net [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) is all the key you need, for the REST API and the [MCP server](https://useapi.net/docs/api-muse-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) alike. Add your muse.ai email and password once with [Setup Muse](https://useapi.net/docs/start-here/setup-muse?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api), with no cookies to copy. Create the account in the US, Canada, [Japan](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/), [Singapore](https://about.fb.com/news/2026/10/muse-is-now-available-in-singapore-the-worlds-first-personal-ai-agent-built-for-everyone/) or [Australia](https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/), where Muse is available (as of November 2026), then call the API from anywhere.
-- **How do I set the aspect ratio, length or resolution?** Through useapi.net, in the prompt: the Muse API has no parameters for them, because Muse picks its own model. Write `in exactly 16:9 aspect ratio`. Every video is about 10 seconds at about 720p, with sound, and lines written in quotes are spoken.
+- **How do I set the aspect ratio, length or resolution?** Through useapi.net, in the prompt: the Muse API has no parameters for them, because Muse picks its own model. Start with the length, for example `Make one 30-second video, in exactly 16:9 aspect ratio`. A video can be up to 30 seconds long. Without a length, Muse picks one. The resolution is about 720p, and lines written in quotes are spoken. [Four tips for a long video](https://useapi.net/docs/api-muse-v1/post-muse-jobs-video?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api#ask-for-a-longer-video).
 - **Can I use my own photos and videos?** Through useapi.net, yes: upload them with the Muse API (up to 50 MB each) and pass the `assetId` as `image_1`..`image_9`; video jobs also take `video_1`..`video_3` and `audio_1`..`audio_3`. All inputs of one job must be on the same Muse account, and uploads use none of the weekly allowance.
 
 ## 中文说明
 
-这是 [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) 的 Muse API 示例代码。通过 REST API 调用 Meta 的 AI 助手 Muse（muse.ai），生成图片和带声音、带对白的 10 秒视频：多张照片合成一张图、老照片修复上色、让照片开口说话、视频换人。每个生成的文件都有一个 assetId，可以直接作为下一个任务的输入，无需下载再上传。
+这是 [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) 的 Muse API 示例代码。通过 REST API 调用 Meta 的 AI 助手 Muse（muse.ai），生成图片和带声音、带对白、最长 30 秒的视频：多张照片合成一张图、老照片修复上色、让照片开口说话、视频换人。每个生成的文件都有一个 assetId，可以直接作为下一个任务的输入，无需下载再上传。
 
 - 使用你的 Muse 订阅：免费版、Power 每月 16 美元或 Maximum 每月 80 美元（截至 2026 年 12 月），免费版即可。Muse 按周计算额度：免费版每个视频约占每周额度的 5% 到 10%，每张图片约 0% 到 1%。
-- 没有画幅、时长、分辨率参数，全部写在提示词里，例如 `in exactly 16:9 aspect ratio`。视频约 10 秒、约 720p，引号里的台词会被说出来。
+- 没有画幅、时长、分辨率参数，全部写在提示词里，例如 `in exactly 16:9 aspect ratio`。视频最长 30 秒（在提示词里写明时长）、约 720p，引号里的台词会被说出来。
 - 价格：useapi.net 每月 15 美元（含所有 API），不按图片或视频计费。
 - 截至 2026 年 11 月，Muse 在美国、加拿大、[日本](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/)、[新加坡](https://about.fb.com/news/2026/10/muse-is-now-available-in-singapore-the-worlds-first-personal-ai-agent-built-for-everyone/)和[澳大利亚](https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/)开放，账号需要在这五个国家之一注册；绑定后可以在任何地方调用 API。
 - MCP 服务器：在 Claude Code、Cursor、VS Code 或 Windsurf 中连接托管的 MCP 服务器 `https://api.useapi.net/v1/muse/mcp`（Streamable HTTP，`Authorization: Bearer` 填 useapi.net API token），即可获得 37 个工具：生成图片和视频、与 Muse 对话、处理权限请求、管理文件。说明：[Muse MCP Server](https://useapi.net/docs/api-muse-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api)。
@@ -156,10 +162,10 @@ Muse 现在能用吗？查看[状态页面](https://useapi.net/status?api=muse&u
 
 ## 日本語の説明
 
-[useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) の Muse API のサンプルコードです。Meta のパーソナル AI エージェント Muse（muse.ai）を REST API から呼び出し、画像と、音声・セリフ付きの10秒の動画を生成します。複数の写真の合成、古い写真の復元とカラー化、写真の人物を話させる動画、動画の人物の差し替えができます。生成したファイルにはすべて assetId が付き、ダウンロードし直さずに次のジョブの入力に使えます。
+[useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) の Muse API のサンプルコードです。Meta のパーソナル AI エージェント Muse（muse.ai）を REST API から呼び出し、画像と、音声・セリフ付きの最長30秒の動画を生成します。複数の写真の合成、古い写真の復元とカラー化、写真の人物を話させる動画、動画の人物の差し替えができます。生成したファイルにはすべて assetId が付き、ダウンロードし直さずに次のジョブの入力に使えます。
 
 - 契約中の Muse のプランで動きます：Free、Power（月額16ドル）、Maximum（月額80ドル）（2026年12月時点）。無料プランでも使えます。Muse の利用枠は週単位で、無料プランでは動画1本で週間利用枠の約5〜10%、画像1枚で約0〜1%を消費します（2026年12月時点）。
-- アスペクト比・長さ・解像度のパラメーターはなく、プロンプトに書きます（例：`in exactly 16:9 aspect ratio`）。動画は約10秒・約720p で、引用符で囲んだセリフは登場人物が話します。日本語のセリフも話せます。
+- アスペクト比・長さ・解像度のパラメーターはなく、プロンプトに書きます（例：`in exactly 16:9 aspect ratio`）。動画は最長30秒（長さはプロンプトに書きます）・約720p で、引用符で囲んだセリフは登場人物が話します。日本語のセリフも話せます。
 - 料金：useapi.net は月額15ドル（すべての API を含む）で、画像や動画ごとの課金はありません。
 - 2026年11月時点で Muse は米国、カナダ、[日本](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/)、シンガポール、オーストラリアで提供されています。日本で作成したアカウントもそのまま追加でき、追加後はどこからでも API を呼び出せます。
 - MCP サーバー：Claude Code、Cursor、VS Code、Windsurf からホスト型 MCP サーバー `https://api.useapi.net/v1/muse/mcp`（Streamable HTTP、`Authorization: Bearer` に useapi.net の API トークン）に接続すると、画像・動画の生成、Muse との対話、権限リクエストの処理、ファイル管理など37個のツールが使えます。説明：[Muse MCP Server](https://useapi.net/docs/api-muse-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api)。
@@ -173,7 +179,7 @@ Muse は今動いていますか？[ステータスページ](https://useapi.net
 
 ## Sobre este repositório
 
-Exemplos da Muse API da [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api), que controla por REST o Muse (muse.ai), o agente de IA da Meta, para gerar imagens e vídeos de 10 segundos com som e diálogo: várias fotos em uma imagem, restauração e colorização de fotos antigas, fotos que falam e troca de pessoa em um vídeo.
+Exemplos da Muse API da [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api), que controla por REST o Muse (muse.ai), o agente de IA da Meta, para gerar imagens e vídeos de até 30 segundos com som e diálogo: várias fotos em uma imagem, restauração e colorização de fotos antigas, fotos que falam e troca de pessoa em um vídeo.
 
 - Roda na sua assinatura do Muse: gratuita, Power $16 ou Maximum $80 por mês (dezembro de 2026), e o plano gratuito funciona.
 - Sem chave de API da Meta: você chama a API com o token da useapi.net. Proporção, duração e resolução vão no prompt, por exemplo `in exactly 16:9 aspect ratio`.
@@ -190,7 +196,7 @@ O Muse está funcionando agora? Veja a [página de status](https://useapi.net/st
 
 ## Về repo này
 
-Ví dụ cho Muse API của [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api), điều khiển Muse (muse.ai), agent AI của Meta, qua REST để tạo ảnh và video 10 giây có âm thanh và lời thoại: ghép nhiều ảnh thành một, phục hồi và tô màu ảnh cũ, cho ảnh biết nói và thay người trong video.
+Ví dụ cho Muse API của [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api), điều khiển Muse (muse.ai), agent AI của Meta, qua REST để tạo ảnh và video dài tối đa 30 giây có âm thanh và lời thoại: ghép nhiều ảnh thành một, phục hồi và tô màu ảnh cũ, cho ảnh biết nói và thay người trong video.
 
 - Chạy trên gói Muse của bạn: Maximum $80, Power $16 mỗi tháng hoặc gói miễn phí (tháng 12/2026), và gói miễn phí cũng dùng được.
 - Không cần API key của Meta: bạn gọi API bằng token của useapi.net. Tỷ lệ khung hình, độ dài và độ phân giải được viết trong prompt, ví dụ `in exactly 16:9 aspect ratio`.
@@ -207,7 +213,7 @@ Muse hiện có đang hoạt động không? Xem [trang trạng thái](https://u
 
 ## Tentang repo ini
 
-Ini adalah contoh kode Muse API dari [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api), API pihak ketiga yang menjalankan Muse (muse.ai), agen AI pribadi milik Meta, lewat REST API: gambar dan video 10 detik dengan suara dan dialog, penggabungan beberapa foto menjadi satu gambar, restorasi dan pewarnaan foto lama, foto yang berbicara, dan penggantian orang di video.
+Ini adalah contoh kode Muse API dari [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api), API pihak ketiga yang menjalankan Muse (muse.ai), agen AI pribadi milik Meta, lewat REST API: gambar dan video hingga 30 detik dengan suara dan dialog, penggabungan beberapa foto menjadi satu gambar, restorasi dan pewarnaan foto lama, foto yang berbicara, dan penggantian orang di video.
 
 - Berjalan di langganan Muse Anda: Free, Power $16 atau Maximum $80 per bulan (per Desember 2026), dan paket gratis pun bisa. Muse memakai kuota mingguan: di paket gratis, satu video memakai sekitar 5 sampai 10 persen kuota mingguan dan satu gambar 0 sampai 1 persen.
 - Tanpa API key Meta: satu API token useapi.net cukup untuk REST API dan [MCP server](https://useapi.net/docs/api-muse-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api). Di Model API resmi Meta, video Muse 10 detik berharga $0.80, dan tidak ada API untuk agen Muse (per Desember 2026).
@@ -223,7 +229,7 @@ Apakah Muse sedang berfungsi sekarang? Lihat [halaman status](https://useapi.net
 
 ## เกี่ยวกับ repo นี้
 
-นี่คือตัวอย่างโค้ด Node.js และ Python สำหรับ Muse API ของ [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) ซึ่งเป็น API ของบุคคลที่สาม ไม่มีส่วนเกี่ยวข้องกับ Meta ใช้เรียก Muse (muse.ai) เอเจนต์ AI ของ Meta ผ่าน REST API เพื่อสร้างภาพ และวิดีโอยาว 10 วินาทีพร้อมเสียงและบทพูด ทั้งรวมหลายรูปเป็นภาพเดียว บูรณะและลงสีภาพเก่า ทำให้รูปถ่ายพูดได้ และเปลี่ยนคนในวิดีโอ
+นี่คือตัวอย่างโค้ด Node.js และ Python สำหรับ Muse API ของ [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) ซึ่งเป็น API ของบุคคลที่สาม ไม่มีส่วนเกี่ยวข้องกับ Meta ใช้เรียก Muse (muse.ai) เอเจนต์ AI ของ Meta ผ่าน REST API เพื่อสร้างภาพ และวิดีโอยาวสูงสุด 30 วินาทีพร้อมเสียงและบทพูด ทั้งรวมหลายรูปเป็นภาพเดียว บูรณะและลงสีภาพเก่า ทำให้รูปถ่ายพูดได้ และเปลี่ยนคนในวิดีโอ
 
 - ใช้แพ็กเกจ Muse ของคุณเอง: ฟรี, Power $16 หรือ Maximum $80 ต่อเดือน (ข้อมูล ณ ธันวาคม 2026) แพ็กเกจฟรีก็ใช้ได้
 - ไม่ต้องตั้งค่าอะไรเพิ่มนอกจาก API token ของ useapi.net ไม่มีพารามิเตอร์อัตราส่วนภาพ ความยาว หรือความละเอียด ให้เขียนไว้ในพรอมต์ เช่น `in exactly 16:9 aspect ratio`

@@ -13,7 +13,7 @@ Also on n8n.io: [Restore and animate old photos into talking videos with Muse an
 
 ![The form](./muse-photo-talks-01-form.png)
 
-1. **The form.** Upload a photo or paste a link, choose the restore mode (repair and colorize, repair and keep it black and white, or animate it as it is), write the line (up to 30 words: every Muse video is about 10 seconds), and optionally say who speaks in a group photo, how they move and what the voice sounds like. Pick the format and 1 or 2 takes.
+1. **The form.** Upload a photo or paste a link, choose the restore mode (repair and colorize, repair and keep it black and white, or animate it as it is), write the line (up to 30 words), and optionally say who speaks in a group photo, how they move and what the voice sounds like. Pick the format and 1 or 2 takes.
 2. **Before you spend.** The photo is uploaded to your Muse workspace (uploads are free), and the page shows the account's live weekly allowance with an estimate for this run.
 3. **Restored.** Muse restores the photo, keeping the crop and the aspect ratio. Use it, redo it with notes, or animate the original. If Muse refuses, its own words come back here with an edit box.
 4. **Your takes.** Muse animates the photo and the person says your line, with sound. 1 or 2 takes run side by side. Pick one, or redo with a new line or motion.
@@ -104,7 +104,7 @@ The token stays in n8n, and the links can't be guessed. Players and download lin
 5. Optional: connect Google Drive to **Upload to Drive** and set the folder at the top of **Read the form**.
 6. Publish (activate) the workflow, open the form URL and sign in with that username and password.
 
-**Requirements:** a useapi.net subscription and a Muse account created in the US, Canada, Japan, Singapore or Australia (as of November 2026). The free Muse plan works: each 10-second video uses 5 to 10% of the week on the free plan (December 2026), and the script, voice and join chats use about 0%.
+**Requirements:** a useapi.net subscription and a Muse account created in the US, Canada, Japan, Singapore or Australia (as of November 2026). The free Muse plan works: each 10-second video usually uses 5 to 10% of the week on the free plan (December 2026), and the script, voice and join chats use about 0%.
 
 **Customize:** the prompts (script, narrated clip, voiced clip, text to speech, join), the default look, narrator and voice, and the Drive folder are at the top of **Read the form**. Any of Muse's text-to-speech voices works in the form: its name with its id, for example `Discreet Key (avocado_v2:vd2_r82_rep5k_2434_v068_28k_g5k)`, a calm British male voice.
 

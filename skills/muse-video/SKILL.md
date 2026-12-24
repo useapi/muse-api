@@ -1,6 +1,6 @@
 ---
 name: muse-video
-description: Make AI images and 10-second videos with sound using Meta's Muse agent (muse.ai) through the useapi.net Muse API, on the user's Muse subscription (the free plan works). Text to image, combining up to 9 photos into one picture, editing an image, restoring and colorizing an old photo, image to video with spoken dialogue (make a photo talk), and video to video such as replacing a person in a clip. Files chain by assetId with no re-upload. Downloads the .webp or .mp4. Use when the user asks for a Muse or Meta Muse image or video, a talking photo, an old photo restored or animated, a face or person swapped in a video, or a short AI video with dialogue from the command line. Needs curl, jq and a USEAPI_TOKEN environment variable.
+description: Make AI images and videos of up to 30 seconds with sound using Meta's Muse agent (muse.ai) through the useapi.net Muse API, on the user's Muse subscription (the free plan works). Text to image, combining up to 9 photos into one picture, editing an image, restoring and colorizing an old photo, image to video with spoken dialogue (make a photo talk), and video to video such as replacing a person in a clip. Files chain by assetId with no re-upload. Downloads the .webp or .mp4. Use when the user asks for a Muse or Meta Muse image or video, a talking photo, an old photo restored or animated, a face or person swapped in a video, or a short AI video with dialogue from the command line. Needs curl, jq and a USEAPI_TOKEN environment variable.
 license: MIT
 compatibility: Needs bash, curl, jq and network access to api.useapi.net. Requires a useapi.net API token (USEAPI_TOKEN) and a Muse account (muse.ai, free or paid) added to useapi.net with the Muse setup.
 metadata:
@@ -68,7 +68,7 @@ Paid Muse plans (Power $16 or Maximum $80 a month, as of December 2026) have lar
 
 - **No parameters**: there are none for model, aspect ratio, resolution or length. Say it in the prompt.
 - **Aspect ratio**: write `in exactly 16:9 aspect ratio` (or 9:16, 1:1, 4:5, 3:4, 21:9 ...). "Cinematic 16:9 landscape photo" once came back 3:2. Image to video keeps the start image's shape unless the prompt asks for another ratio.
-- **Length and resolution**: every video is about 10 seconds at about 720p, with sound. Asking for 5 seconds still gives 10; asking for 1080p or 4K adds no detail.
+- **Length and resolution**: say the length at the start of the prompt, up to 30 seconds (`Make one 30-second video`). Without a length, Muse picks one. A longer video uses more of the weekly allowance: 30 seconds take about three times as much as 10. Videos are about 720p with sound; asking for 1080p or 4K adds no detail.
 - **Dialogue**: spoken lines go in quotes, `she says softly: "..."`. One or two short sentences.
 - **Name the inputs** in the prompt: `the woman from image_2 riding the motorcycle from image_1`. A prompt that names an input you did not pass answers `400`.
 - **Say what must stay the same**: "keep her face exactly as in image_1", "use the beach from image_3 exactly as photographed: same position, not mirrored or redrawn".
@@ -125,4 +125,4 @@ Every failed request or failed job prints the API's error and a one-line hint:
 
 ## After it finishes
 
-Tell the user the file path(s), what Muse said (`result.text`), and for videos the length (about 10 s). If you read the account, say how much of the week is used (`quota.percentUsed`) and when it resets. Mention that each result's `assetId` can feed the next job with no re-upload.
+Tell the user the file path(s), what Muse said (`result.text`), and for videos the length. If you read the account, say how much of the week is used (`quota.percentUsed`) and when it resets. Mention that each result's `assetId` can feed the next job with no re-upload.
