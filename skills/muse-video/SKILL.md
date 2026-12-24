@@ -68,7 +68,7 @@ Paid Muse plans (Power $16 or Maximum $80 a month, as of December 2026) have lar
 
 - **No parameters**: there are none for model, aspect ratio, resolution or length. Say it in the prompt.
 - **Aspect ratio**: write `in exactly 16:9 aspect ratio` (or 9:16, 1:1, 4:5, 3:4, 21:9 ...). "Cinematic 16:9 landscape photo" once came back 3:2. Image to video keeps the start image's shape unless the prompt asks for another ratio.
-- **Length and resolution**: say the length at the start of the prompt, up to 30 seconds (`Make one 30-second video`). Without a length, Muse picks one. A longer video uses more of the weekly allowance: 30 seconds take about three times as much as 10. Videos are about 720p with sound; asking for 1080p or 4K adds no detail.
+- **Length and resolution**: say the length at the start of the prompt, up to 30 seconds (`Make one 30-second video`). Without a length, Muse picks one. A longer video uses more of the weekly allowance. Videos are about 720p with sound; asking for 1080p or 4K adds no detail.
 - **Dialogue**: spoken lines go in quotes, `she says softly: "..."`. One or two short sentences.
 - **Name the inputs** in the prompt: `the woman from image_2 riding the motorcycle from image_1`. A prompt that names an input you did not pass answers `400`.
 - **Say what must stay the same**: "keep her face exactly as in image_1", "use the beach from image_3 exactly as photographed: same position, not mirrored or redrawn".
