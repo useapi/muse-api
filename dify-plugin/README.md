@@ -18,7 +18,7 @@ Muse meters each account weekly. Jobs and chats use the allowance of the account
 | Power | $16/month | 500 million Muse tokens |
 | Maximum | $80/month | 3 billion Muse tokens |
 
-Source: Muse's own plan list (muse.ai, Settings, Upgrade), December 2026, as listed in the useapi.net [Muse setup](https://useapi.net/docs/start-here/setup-muse?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin#usage-limits). Availability can differ by region. On the free plan a video uses 5 to 10 percent of the weekly allowance (about 10 to 20 videos a week) and an image 0 to 1 percent; Meta publishes no per-job cost and no number of videos. **Get Muse account usage** shows how much is used and when it resets. The table shows the Muse plan only. The useapi.net subscription ($15/month) is separate.
+Source: Muse's own plan list (muse.ai, Settings, Upgrade), December 2026, as listed in the useapi.net [Muse setup](https://useapi.net/docs/start-here/setup-muse?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin#usage-limits). Availability can differ by region. On the free plan a video uses 5 to 10 percent of the weekly allowance and an image 0 to 1 percent, but Muse's separate video limit usually comes first, after about 7 to 14 videos a week (our estimate); Meta publishes no per-job cost and no number of videos. **Get Muse account usage** shows how much is used and when it resets. The table shows the Muse plan only. The useapi.net subscription ($15/month) is separate.
 
 ## Quick start
 

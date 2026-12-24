@@ -18,7 +18,7 @@ O Muse mede o uso de cada conta por semana. Jobs e chats usam a cota da conta em
 | Power | US$ 16/mês | 500 milhões de tokens do Muse |
 | Maximum | US$ 80/mês | 3 bilhões de tokens do Muse |
 
-Fonte: a lista de planos do próprio Muse (muse.ai, Configurações, Upgrade), dezembro de 2026, como listado na [configuração do Muse](https://useapi.net/docs/start-here/setup-muse#usage-limits) da useapi.net. A disponibilidade pode variar por região. No plano gratuito um vídeo usa de 5 a 10 por cento da cota semanal (cerca de 10 a 20 vídeos por semana) e uma imagem de 0 a 1 por cento; a Meta não divulga o custo por job nem um número de vídeos. **Ver uso da conta do Muse** mostra quanto foi usado e quando renova. A tabela mostra só o plano do Muse. A assinatura da useapi.net (US$ 15/mês) é à parte.
+Fonte: a lista de planos do próprio Muse (muse.ai, Configurações, Upgrade), dezembro de 2026, como listado na [configuração do Muse](https://useapi.net/docs/start-here/setup-muse#usage-limits) da useapi.net. A disponibilidade pode variar por região. No plano gratuito um vídeo usa de 5 a 10 por cento da cota semanal e uma imagem de 0 a 1 por cento, mas o limite de vídeos do Muse, que é separado, costuma chegar antes, com cerca de 7 a 14 vídeos por semana (estimativa nossa); a Meta não divulga o custo por job nem um número de vídeos. **Ver uso da conta do Muse** mostra quanto foi usado e quando renova. A tabela mostra só o plano do Muse. A assinatura da useapi.net (US$ 15/mês) é à parte.
 
 ## Início rápido
 

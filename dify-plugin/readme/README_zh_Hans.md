@@ -18,7 +18,7 @@ Muse 按周计量每个账号的用量。任务和对话消耗所在账号的额
 | Power | 每月 $16 | 5 亿 Muse tokens |
 | Maximum | 每月 $80 | 30 亿 Muse tokens |
 
-来源：Muse 自己的方案列表（muse.ai 设置 › 升级），2026 年 12 月，见 useapi.net 的 [Muse 设置](https://useapi.net/docs/start-here/setup-muse#usage-limits)。不同地区可能不同。免费方案下一个视频消耗每周额度的 5% 到 10%（每周约 10 到 20 个），一张图片 0% 到 1%；Meta 未公布每个任务的消耗，也未公布视频数量。“获取 Muse 账号用量”可查看已用比例和重置时间。表中只列 Muse 方案的费用，useapi.net 订阅（每月 15 美元）另计。
+来源：Muse 自己的方案列表（muse.ai 设置 › 升级），2026 年 12 月，见 useapi.net 的 [Muse 设置](https://useapi.net/docs/start-here/setup-muse#usage-limits)。不同地区可能不同。免费方案下一个视频消耗每周额度的 5% 到 10%，一张图片 0% 到 1%，但通常会先达到 Muse 单独的视频上限，每周约 7 到 14 个视频（我们的估算）；Meta 未公布每个任务的消耗，也未公布视频数量。“获取 Muse 账号用量”可查看已用比例和重置时间。表中只列 Muse 方案的费用，useapi.net 订阅（每月 15 美元）另计。
 
 ## 快速开始
 
