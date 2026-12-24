@@ -4,6 +4,8 @@ English · [中文](#中文说明) · [日本語](#日本語の説明) · [Portu
 
 Runnable examples for the [Muse API](https://useapi.net/docs/api-muse-v1?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api): make images and 10-second videos with sound using Muse (muse.ai), Meta's AI agent, through a REST API that runs on your [Muse subscription](https://www.meta.com/help/subscriptions/1021145227643680/): Free, Power $16 or Maximum $80 a month (as of December 2026). Combine up to 9 photos into one picture, restore and colorize old photos, animate a still with spoken dialogue, and replace a person in a video. Every file Muse makes is an asset id the next job takes as an input, so edits chain with no downloads or re-uploads.
 
+[![Three photos turned into one picture with the Muse API: a woman with pink hair and tattoos rides a vintage motorcycle on the beach by the Golden Gate Bridge](https://media.useapi.net/articles/2026-10-12-muse-api-zh/muse-cover.jpg)](https://useapi.net/docs/articles/muse-images-videos?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api)
+
 Demo on YouTube: [Meta Muse API Demo: Images, Talking Photos, Video with Sound, Chat & MCP (third-party, useapi.net)](https://www.youtube.com/watch?v=OMUGbfRIO5E)
 
 | Example | What it does | Tutorial | Tutorial date |
