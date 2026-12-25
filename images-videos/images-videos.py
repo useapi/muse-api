@@ -8,7 +8,7 @@ Runs the pipeline of the tutorial https://useapi.net/docs/articles/muse-images-v
 1. Uploads the tutorial's five photos with POST /assets: a motorcycle, a rider, a beach, an old portrait, a second rider.
 2. Two images from text with POST /jobs/image: a 9:16 portrait and an exactly-16:9 motorcycle shot.
 3. One picture from three photos (image_1 + image_2 + image_3): the rider on the motorcycle in the surf.
-4. That picture as a 10-second video with a spoken line, with POST /jobs/video. No download or re-upload in between.
+4. That picture as a video with a spoken line, with POST /jobs/video. No download or re-upload in between.
 5. The old portrait restored and colorized, then brought to life in a video where she speaks.
 6. The rider in the surf video swapped for the woman from the fifth photo (video_1 + image_1).
 

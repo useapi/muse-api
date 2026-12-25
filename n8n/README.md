@@ -104,7 +104,7 @@ The token stays in n8n, and the links can't be guessed. Players and download lin
 5. Optional: connect Google Drive to **Upload to Drive** and set the folder at the top of **Read the form**.
 6. Publish (activate) the workflow, open the form URL and sign in with that username and password.
 
-**Requirements:** a useapi.net subscription and a Muse account created in the US, Canada, Japan, Singapore or Australia (as of November 2026). The free Muse plan works: each 10-second video usually uses 5 to 10% of the week on the free plan (December 2026), and the script, voice and join chats use about 0%.
+**Requirements:** a useapi.net subscription and a Muse account created in the US, Canada, Japan, Singapore or Australia (as of November 2026). The free Muse plan works: each 10-second scene usually uses 5 to 10% of the week on the free plan (December 2026), and the script, voice and join chats use about 0%. What one video uses on every plan: [daily stats](https://useapi.net/docs/account-management/get-stats-daily?type=muse&utm_source=github.com&utm_medium=referral&utm_campaign=muse-api).
 
 **Customize:** the prompts (script, narrated clip, voiced clip, text to speech, join), the default look, narrator and voice, and the Drive folder are at the top of **Read the form**. Any of Muse's text-to-speech voices works in the form: its name with its id, for example `Discreet Key (avocado_v2:vd2_r82_rep5k_2434_v068_28k_g5k)`, a calm British male voice.
 

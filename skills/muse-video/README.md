@@ -1,8 +1,8 @@
 # Meta Muse images and videos: an agent skill
 
-An [Agent Skill](https://agentskills.io) that lets Claude Code, Codex and other coding agents make images and 10-second videos with sound using Muse (muse.ai), Meta's AI agent: text to image, combining up to 9 photos into one picture, restoring and colorizing old photos, making a photo talk, and replacing a person in a video, then downloading the `.webp` or `.mp4`. Ask your agent "restore this old photo of my grandmother, then make her look up and say she missed me" and it runs the scripts in this folder.
+An [Agent Skill](https://agentskills.io) that lets Claude Code, Codex and other coding agents make images and videos of up to 30 seconds with sound using Muse (muse.ai), Meta's AI agent: text to image, combining up to 9 photos into one picture, restoring and colorizing old photos, making a photo talk, and replacing a person in a video, then downloading the `.webp` or `.mp4`. Ask your agent "restore this old photo of my grandmother, then make her look up and say she missed me" and it runs the scripts in this folder.
 
-It calls the [Muse API](https://useapi.net/docs/api-muse-v1?utm_source=github.com&utm_medium=skill&utm_campaign=muse-skill) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=skill&utm_campaign=muse-skill), a third-party REST API (not affiliated with Meta) that runs on your Muse subscription. The free Muse plan works: each job uses part of the account's weekly Muse allowance, about 5 to 10 percent per video and 0 to 1 percent per image on the free plan (December 2026).
+It calls the [Muse API](https://useapi.net/docs/api-muse-v1?utm_source=github.com&utm_medium=skill&utm_campaign=muse-skill) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=skill&utm_campaign=muse-skill), a third-party REST API (not affiliated with Meta) that runs on your Muse subscription. The free Muse plan works: each job uses part of the account's weekly Muse allowance, about 5 to 10 percent for a 10-second video, 15 percent or more for a 30-second video and 0 to 1 percent per image on the free plan (December 2026). The [daily stats](https://useapi.net/docs/account-management/get-stats-daily?type=muse&utm_source=github.com&utm_medium=skill&utm_campaign=muse-skill) show what one video uses on every plan.
 
 ## Install
 
@@ -47,7 +47,7 @@ IMG=$(./scripts/upload.sh grandma.jpg)
 | Script | What it does |
 |---|---|
 | `scripts/image.sh` | Generate, wait and download an image in one command: prompt (and optional input images) in, `.webp` out |
-| `scripts/video.sh` | The same for a 10-second video with sound: `.mp4` out |
+| `scripts/video.sh` | The same for a video of up to 30 seconds with sound (say the length in the prompt): `.mp4` out |
 | `scripts/upload.sh` | Upload your own image, video or audio file (up to 50 MB), print its `assetId` |
 | `scripts/generate.sh` | Start an image or video job, print the job id |
 | `scripts/wait-job.sh` | Poll the job until it is done, print the final record |

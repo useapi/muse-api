@@ -8,7 +8,7 @@ metadata:
   homepage: https://github.com/useapi/muse-api
 ---
 
-# Images and 10-second videos with Meta Muse via the useapi.net Muse API
+# Images and videos of up to 30 seconds with Meta Muse via the useapi.net Muse API
 
 These scripts call the [useapi.net Muse API](https://useapi.net/docs/api-muse-v1), a third-party REST API that runs on the user's subscription to Muse (muse.ai), Meta's AI agent. useapi.net is not affiliated with Meta. Every job uses part of the account's **weekly** Muse allowance. Every script is in `scripts/` next to this file. Run them with bash.
 
@@ -25,7 +25,7 @@ scripts/image.sh "<prompt>" [image_1=<assetId> ...]
 scripts/video.sh "<prompt>" [image_1=<assetId> video_1=<assetId> ...]
 ```
 
-Each prints progress on stderr and the saved file path on stdout (`.webp` for images, `.mp4` for videos), with the job record next to it as `.json`. The new file's `assetId` is logged and is in `.result.assets[0].assetId` of that `.json`: pass it to the next job. `OUT_DIR` sets the folder, default the current one. An image takes 20 to 60 seconds, a video 60 to 140. Run videos in the background (in Claude Code, `run_in_background`) or with a timeout of at least 10 minutes, and do not start a second copy while one runs.
+Each prints progress on stderr and the saved file path on stdout (`.webp` for images, `.mp4` for videos), with the job record next to it as `.json`. The new file's `assetId` is logged and is in `.result.assets[0].assetId` of that `.json`: pass it to the next job. `OUT_DIR` sets the folder, default the current one. An image takes 20 to 60 seconds, a 10-second video 60 to 140, a 30-second video about 4 minutes. Run videos in the background (in Claude Code, `run_in_background`) or with a timeout of at least 10 minutes, and do not start a second copy while one runs.
 
 ```bash
 # Text to image: say the aspect ratio in the prompt
@@ -57,12 +57,13 @@ Muse meters each account per week, as a whole percent used. `scripts/account.sh`
 
 | Request | Used of the week (free plan) |
 |---|---|
-| A video (`video.sh`, `generate.sh video`) | 5 to 10 percent |
+| A 10-second video (`video.sh`, `generate.sh video`) | 5 to 10 percent |
+| A 30-second video | 15 percent or more |
 | An image (`image.sh`, `generate.sh image`) | 0 to 1 percent |
 | Upload, download, reading a job or the account | nothing |
 | A failed job (`503`, `403` refusal) | nothing made |
 
-Paid Muse plans (Power $16 or Maximum $80 a month, as of December 2026) have larger allowances. When it runs out, a job on that account answers `412` until `resetsAt`. useapi.net itself charges nothing per image or video (one $15/month subscription covers every useapi.net API). Tell the user the cost before more than two or three videos.
+Paid Muse plans (Power $16 or Maximum $80 a month, as of December 2026) have larger allowances: what one video uses on every plan is in the daily stats, https://useapi.net/docs/account-management/get-stats-daily?type=muse. When it runs out, a job on that account answers `412` until `resetsAt`. useapi.net itself charges nothing per image or video (one $15/month subscription covers every useapi.net API). Tell the user the cost before more than two or three videos, and before a 30-second one.
 
 ## Writing prompts that work
 
@@ -74,7 +75,7 @@ Paid Muse plans (Power $16 or Maximum $80 a month, as of December 2026) have lar
 - **Say what must stay the same**: "keep her face exactly as in image_1", "use the beach from image_3 exactly as photographed: same position, not mirrored or redrawn".
 - **Animate**: `Animate image_1 ...` makes a clip that starts from that picture. **Edit a video**: `Edit video_1: replace the rider with the woman from image_1, keep everything else the same`.
 - **Restore an old photo**: list what to fix (scratches, fading, grain, colorize) and insist on "the same framing, crop and aspect ratio as image_1".
-- `result.text` is Muse's own last message, e.g. "Done. 10 seconds, 16:9 landscape". Pass it on to the user.
+- `result.text` is Muse's own last message, e.g. "Done. 30 seconds, 16:9 landscape". Pass it on to the user.
 
 ## Step by step (for more control)
 

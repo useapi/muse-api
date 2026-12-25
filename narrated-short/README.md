@@ -2,7 +2,9 @@
 
 Full walkthrough: [Make a 30-second narrated Short (script, three scenes, one join)](https://useapi.net/docs/articles/muse-images-videos?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api#make-a-30-second-narrated-short-script-three-scenes-one-join) — October 18, 2026
 
-Give it a topic and it makes a vertical 9:16 Short of 30 seconds with an off-screen narrator, using Muse (muse.ai), Meta's AI agent, through the [Muse API](https://useapi.net/docs/api-muse-v1?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api). A Muse video is always about 10 seconds, so the Short is three clips joined into one:
+Give it a topic and it makes a vertical 9:16 Short of 30 seconds with an off-screen narrator, using Muse (muse.ai), Meta's AI agent, through the [Muse API](https://useapi.net/docs/api-muse-v1?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api). This example makes one 10-second clip per scene and joins three of them into one Short. A single request can also make one video of up to 30 seconds: [ask for a longer video](https://useapi.net/docs/api-muse-v1/post-muse-jobs-video?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api#ask-for-a-longer-video).
+
+How it works:
 
 1. A chat ([`POST /chats`](https://useapi.net/docs/api-muse-v1/post-muse-chats?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api)) writes the script as JSON: a title, and per scene the narrator's line and a one-sentence shot.
 2. One video job per scene ([`POST /jobs/video`](https://useapi.net/docs/api-muse-v1/post-muse-jobs-video?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api), `async: true`), all at once. Every prompt carries the same narrator description and the scene's line in quotes, and Muse speaks the line word for word.
@@ -67,7 +69,7 @@ From the test run that made the Tambora Short on October 16, 2026:
 | Three clips, side by side | POST /jobs/video | 75, 75 and 87 s |
 | Join | POST /chats | 20 s |
 
-So a Short takes about 2 to 3 minutes. The chats use about 0 percent of the weekly allowance. That run was on a paid Muse plan, where the four videos of the test session moved the weekly reading by 2 points in all (Muse reports whole percents). On the free plan a video uses 5 to 10 percent of the week (December 2026), so a three-scene Short uses about 15 to 30 percent there.
+So a Short takes about 2 to 3 minutes. The chats use about 0 percent of the weekly allowance. That run was on a paid Muse plan, where the four videos of the test session moved the weekly reading by 2 points in all (Muse reports whole percents). On the free plan a 10-second clip uses 5 to 10 percent of the week (December 2026), so a three-scene Short uses about 15 to 30 percent there. What one video uses on every plan: [daily stats](https://useapi.net/docs/account-management/get-stats-daily?type=muse&utm_source=github.com&utm_medium=referral&utm_campaign=muse-api).
 
 ## prompts.json
 
