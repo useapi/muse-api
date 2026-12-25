@@ -1,8 +1,8 @@
 # Meta Muse por useapi.net
 
-**Autor:** useapi · **Versão:** 0.1.0 · **Tipo:** ferramenta · **Código-fonte:** https://github.com/useapi/muse-api/tree/main/dify-plugin · **Contato:** support@useapi.net
+**Autor:** useapi · **Versão:** 0.1.1 · **Tipo:** ferramenta · **Código-fonte:** https://github.com/useapi/muse-api/tree/main/dify-plugin · **Contato:** support@useapi.net
 
-Use o Muse, o agente de IA da Meta em [muse.ai](https://muse.ai), nos workflows, chatflows e agentes do Dify. Gere vídeos de cerca de 10 segundos com som a partir de texto, dê vida a uma foto e faça a pessoa nela falar uma fala, edite um vídeo com pessoas das suas imagens, gere imagens a partir de texto ou de até 9 imagens de entrada e converse com o agente Muse, que pesquisa na web, escreve documentos e código e cria arquivos para você. Imagens, vídeos e documentos voltam como arquivos do Dify.
+Use o Muse, o agente de IA da Meta em [muse.ai](https://muse.ai), nos workflows, chatflows e agentes do Dify. Gere vídeos de até 30 segundos com som a partir de texto, dê vida a uma foto e faça a pessoa nela falar uma fala, edite um vídeo com pessoas das suas imagens, gere imagens a partir de texto ou de até 9 imagens de entrada e converse com o agente Muse, que pesquisa na web, escreve documentos e código e cria arquivos para você. Imagens, vídeos e documentos voltam como arquivos do Dify.
 
 **Funciona na sua própria conta do Muse, e o plano gratuito serve.** Conecte várias contas do Muse e deixe o e-mail vazio: a useapi.net envia cada novo job a uma conta saudável, com cota restante e um slot de job livre, e a cota semanal de todas as contas se soma. Veja [Várias contas do Muse](#várias-contas-do-muse).
 
@@ -18,7 +18,7 @@ O Muse mede o uso de cada conta por semana. Jobs e chats usam a cota da conta em
 | Power | US$ 16/mês | 500 milhões de tokens do Muse |
 | Maximum | US$ 80/mês | 3 bilhões de tokens do Muse |
 
-Fonte: a lista de planos do próprio Muse (muse.ai, Configurações, Upgrade), dezembro de 2026, como listado na [configuração do Muse](https://useapi.net/docs/start-here/setup-muse#usage-limits) da useapi.net. A disponibilidade pode variar por região. No plano gratuito um vídeo usa de 5 a 10 por cento da cota semanal e uma imagem de 0 a 1 por cento, mas o limite de vídeos do Muse, que é separado, costuma chegar antes, com cerca de 7 a 14 vídeos por semana (estimativa nossa); a Meta não divulga o custo por job nem um número de vídeos. **Ver uso da conta do Muse** mostra quanto foi usado e quando renova. A tabela mostra só o plano do Muse. A assinatura da useapi.net (US$ 15/mês) é à parte.
+Fonte: a lista de planos do próprio Muse (muse.ai, Configurações, Upgrade), dezembro de 2026, como listado na [configuração do Muse](https://useapi.net/docs/start-here/setup-muse#usage-limits) da useapi.net. A disponibilidade pode variar por região. No plano gratuito um vídeo de 10 segundos usa de 5 a 10 por cento da cota semanal, um de 30 segundos usa 15 por cento ou mais e uma imagem de 0 a 1 por cento. As [estatísticas diárias](https://useapi.net/docs/account-management/get-stats-daily?type=muse&utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) mostram quanto um vídeo usa em cada plano. O limite de vídeos do Muse, que é separado, costuma chegar antes, com cerca de 7 a 14 vídeos de 10 segundos por semana (estimativa nossa); a Meta não divulga o custo por job nem um número de vídeos. **Ver uso da conta do Muse** mostra quanto foi usado e quando renova. A tabela mostra só o plano do Muse. A assinatura da useapi.net (US$ 15/mês) é à parte.
 
 ## Início rápido
 
@@ -66,7 +66,7 @@ Cada assinatura da useapi.net permite adicionar 3 contas do Muse, do mesmo jeito
 O Muse é um agente, não um gerador fixo: não há ajustes de modelo, resolução ou duração. Descreva o que quer no prompt.
 
 - **Gerar imagem**: uma imagem WebP de cerca de 2 a 2,5 megapixels. Com até 9 imagens de entrada (`image_1` a `image_9` no prompt), combine em uma cena, edite uma imagem ou restaure e colora uma foto antiga.
-- **Gerar vídeo**: um MP4 de cerca de 10 segundos, cerca de 720p, com som. Texto para vídeo; imagem para vídeo, em que uma fala entre aspas é dita (uma foto falante); edição de vídeo. Entradas: até 9 imagens, 3 vídeos e 3 áudios, citados como `image_N`, `video_N`, `audio_N`.
+- **Gerar vídeo**: um MP4 de até 30 segundos, cerca de 720p, com som. Diga a duração no prompt: `Make one 30-second video`. Texto para vídeo; imagem para vídeo, em que uma fala entre aspas é dita (uma foto falante); edição de vídeo. Entradas: até 9 imagens, 3 vídeos e 3 áudios, citados como `image_N`, `video_N`, `audio_N`.
 - **Proporção.** A opção acrescenta `In exactly <proporção> aspect ratio` ao prompt, a forma que o Muse segue melhor.
 - **Entradas.** Um ID de ativo ou um arquivo do Dify, que o plugin envia antes: imagens JPEG, PNG ou WebP, vídeos MP4, MOV ou WebM e áudios MP3, WAV, M4A ou OGG, até 50 MB cada.
 - **Prompts repetidos.** O Muse lembra o que a conta já fez, entre chats. Mandar o mesmo prompt de novo na mesma conta pode ser recusado com `409`, sem gerar nada. Varie o prompt a cada nova imagem ou vídeo, ou use outra conta.

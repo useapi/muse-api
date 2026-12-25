@@ -17,7 +17,7 @@
 
 New tool plugin for Muse, Meta's AI agent at muse.ai, through the useapi.net Muse API. 13 tools:
 
-- Generate video: one video of about 10 seconds with sound, from text, from a photo (a line written in quotes is spoken, a talking photo), or from a video to edit, with up to 9 input images, 3 videos and 3 audio files.
+- Generate video: one video of up to 30 seconds with sound (the length goes into the prompt), from text, from a photo (a line written in quotes is spoken, a talking photo), or from a video to edit, with up to 9 input images, 3 videos and 3 audio files.
 - Generate image: text to image, or image to image from up to 9 input images (combine, edit, restore and colorize old photos).
 - The Muse agent: start or continue a chat, read it, answer its permission requests, list chats.
 - Jobs, uploads, the Muse Library (list and download files) and accounts with their weekly usage.

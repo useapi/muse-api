@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-24)
+
+- Generate video: videos of up to 30 seconds. Say the length at the start of the prompt, for example "Make one 30-second video". The tool and prompt descriptions tell your agent how, in all four languages.
+- READMEs: weekly usage of a 10-second and a 30-second video, and the daily stats with what one video uses on every Muse plan.
+
 ## 0.1.0 (2026-11-25)
 
 First release.

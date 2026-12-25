@@ -201,13 +201,13 @@ REPLY_URL = param(
 def PROMPT(kind: str) -> dict[str, Any]:
     if kind == "video":
         human = L(
-            "What the video shows. Name the inputs as image_1, video_1, audio_1. Lines in quotes are spoken.",
-            "视频内容描述。用 image_1、video_1、audio_1 指代输入文件。引号中的台词会被说出来。",
-            "動画の内容。入力は image_1、video_1、audio_1 のように指定します。引用符内のセリフは話されます。",
-            "O que o vídeo mostra. Cite as entradas como image_1, video_1, audio_1. Falas entre aspas são ditas.",
+            "What the video shows. Say the length first, up to 30 seconds: Make one 30-second video. Name the inputs as image_1, video_1, audio_1. Lines in quotes are spoken.",
+            "视频内容描述。先写时长，最长 30 秒：Make one 30-second video。用 image_1、video_1、audio_1 指代输入文件。引号中的台词会被说出来。",
+            "動画の内容。最初に長さを書きます（最長 30 秒）：Make one 30-second video。入力は image_1、video_1、audio_1 のように指定します。引用符内のセリフは話されます。",
+            "O que o vídeo mostra. Diga primeiro a duração, até 30 segundos: Make one 30-second video. Cite as entradas como image_1, video_1, audio_1. Falas entre aspas são ditas.",
         )
         llm = (
-            "What the video shows, up to 5000 characters. Muse makes one video of about 10 seconds with sound. Name the inputs in the prompt "
+            "What the video shows, up to 5000 characters. Muse makes one video of up to 30 seconds with sound. Say the length first, e.g. Make one 30-second video. Without a length Muse picks one. Name the inputs in the prompt "
             "as image_1.., video_1.., audio_1.. in the order given; every name used must be given. Dialogue written in quotes is spoken "
             '(a talking photo: Animate image_1, she smiles and says "Hello!"). To edit a video: Edit video_1, replace the rider with the woman from image_1. '
             "Muse refuses to repeat a request the account already made: vary the prompt for each new video."
@@ -472,12 +472,12 @@ tool(
     "generate_video",
     L("Generate video", "生成视频", "動画を生成", "Gerar vídeo"),
     L(
-        "Make a video of about 10 seconds with sound with Muse: from text, animate a photo (it can speak a line), or edit a video with people from your images.",
-        "用 Muse 生成约 10 秒的有声视频：基于文本、让照片动起来（还能说出台词），或用你的图片中的人物编辑视频。",
-        "Muse で約 10 秒の音声付き動画を作成：テキストから、写真を動かす（セリフも話せます）、画像の人物で動画を編集。",
-        "Gera um vídeo de cerca de 10 segundos com som no Muse: a partir de texto, animando uma foto (ela pode falar uma fala) ou editando um vídeo com pessoas das suas imagens.",
+        "Make a video of up to 30 seconds with sound with Muse: from text, animate a photo (it can speak a line), or edit a video with people from your images.",
+        "用 Muse 生成最长 30 秒的有声视频：基于文本、让照片动起来（还能说出台词），或用你的图片中的人物编辑视频。",
+        "Muse で最長 30 秒の音声付き動画を作成：テキストから、写真を動かす（セリフも話せます）、画像の人物で動画を編集。",
+        "Gera um vídeo de até 30 segundos com som no Muse: a partir de texto, animando uma foto (ela pode falar uma fala) ou editando um vídeo com pessoas das suas imagens.",
     ),
-    "Generate one Muse video, about 10 seconds, about 720p, with sound. Modes: text to video (no inputs); image to video and talking photos (image_1 plus a quoted line in the prompt); video to video edits (video_1, e.g. swap a person for someone from image_1). Inputs: up to 9 images, 3 videos and 3 audio files, named image_N, video_N, audio_N in the prompt. Uses 5 to 10 percent of the free plan's weekly Muse allowance. Waits up to max_wait (default 180 s; videos take 60 to 140 s), else returns a jobid for get_job.",
+    "Generate one Muse video of up to 30 seconds, about 720p, with sound. The length goes into the prompt. Modes: text to video (no inputs); image to video and talking photos (image_1 plus a quoted line in the prompt); video to video edits (video_1, e.g. swap a person for someone from image_1). Inputs: up to 9 images, 3 videos and 3 audio files, named image_N, video_N, audio_N in the prompt. On the free plan a 10-second video uses 5 to 10 percent of the weekly Muse allowance, a 30-second video 15 percent or more. Waits up to max_wait (default 180 s; a 10-second video takes 60 to 140 s, a 30-second video about 4 minutes), else returns a jobid for get_job.",
     [
         PROMPT("video"),
         ASPECT(ASPECT_VIDEO, "video"),

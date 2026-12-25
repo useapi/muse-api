@@ -1,8 +1,8 @@
 # Meta Muse，由 useapi.net 提供
 
-**作者：** useapi · **版本：** 0.1.0 · **类型：** 工具 · **源代码：** https://github.com/useapi/muse-api/tree/main/dify-plugin · **联系方式：** support@useapi.net
+**作者：** useapi · **版本：** 0.1.1 · **类型：** 工具 · **源代码：** https://github.com/useapi/muse-api/tree/main/dify-plugin · **联系方式：** support@useapi.net
 
-在 Dify 的工作流、Chatflow 和 Agent 中使用 Meta 的 AI 智能体 Muse（[muse.ai](https://muse.ai)）。用文本生成约 10 秒的有声视频，让照片动起来并说出一句台词，用你图片中的人物编辑视频，根据文本或最多 9 张输入图片生成图片，还可以与 Muse 智能体对话：它会上网调研、写文档和代码，并为你生成文件。图片、视频和文档以 Dify 文件形式返回。
+在 Dify 的工作流、Chatflow 和 Agent 中使用 Meta 的 AI 智能体 Muse（[muse.ai](https://muse.ai)）。用文本生成最长 30 秒的有声视频，让照片动起来并说出一句台词，用你图片中的人物编辑视频，根据文本或最多 9 张输入图片生成图片，还可以与 Muse 智能体对话：它会上网调研、写文档和代码，并为你生成文件。图片、视频和文档以 Dify 文件形式返回。
 
 **在你自己的 Muse 账号上运行，免费方案即可。** 连接多个 Muse 账号并把邮箱留空，useapi.net 会把每个新任务发给健康、有剩余额度且有空闲任务槽位的账号，所有账号的每周额度可以叠加使用。详见[多个 Muse 账号](#多个-muse-账号)。
 
@@ -18,7 +18,7 @@ Muse 按周计量每个账号的用量。任务和对话消耗所在账号的额
 | Power | 每月 $16 | 5 亿 Muse tokens |
 | Maximum | 每月 $80 | 30 亿 Muse tokens |
 
-来源：Muse 自己的方案列表（muse.ai 设置 › 升级），2026 年 12 月，见 useapi.net 的 [Muse 设置](https://useapi.net/docs/start-here/setup-muse#usage-limits)。不同地区可能不同。免费方案下一个视频消耗每周额度的 5% 到 10%，一张图片 0% 到 1%，但通常会先达到 Muse 单独的视频上限，每周约 7 到 14 个视频（我们的估算）；Meta 未公布每个任务的消耗，也未公布视频数量。“获取 Muse 账号用量”可查看已用比例和重置时间。表中只列 Muse 方案的费用，useapi.net 订阅（每月 15 美元）另计。
+来源：Muse 自己的方案列表（muse.ai 设置 › 升级），2026 年 12 月，见 useapi.net 的 [Muse 设置](https://useapi.net/docs/start-here/setup-muse#usage-limits)。不同地区可能不同。免费方案下 10 秒视频消耗每周额度的 5% 到 10%，30 秒视频消耗 15% 或更多，一张图片 0% 到 1%。各方案每个视频的消耗见[每日统计](https://useapi.net/docs/account-management/get-stats-daily?type=muse&utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin)。但通常会先达到 Muse 单独的视频上限，每周约 7 到 14 个 10 秒视频（我们的估算）；Meta 未公布每个任务的消耗，也未公布视频数量。“获取 Muse 账号用量”可查看已用比例和重置时间。表中只列 Muse 方案的费用，useapi.net 订阅（每月 15 美元）另计。
 
 ## 快速开始
 
@@ -66,7 +66,7 @@ Muse 按周计量每个账号的用量。任务和对话消耗所在账号的额
 Muse 是智能体，不是固定的生成器：没有模型、分辨率或时长设置，请在提示词中描述需求。
 
 - **生成图片**：一张 WebP 图片，约 200 万到 250 万像素。可用最多 9 张输入图片（在提示词中写作 `image_1` 到 `image_9`）合成场景、编辑图片，或修复并上色老照片。
-- **生成视频**：一个约 10 秒、约 720p 的有声 MP4。支持文本生成视频、图片生成视频（引号中的台词会被说出来，即“会说话的照片”）以及视频编辑。输入最多 9 张图片、3 个视频和 3 个音频，写作 `image_N`、`video_N`、`audio_N`。
+- **生成视频**：一个最长 30 秒、约 720p 的有声 MP4，时长写在提示词里（例如 `Make one 30-second video`）。支持文本生成视频、图片生成视频（引号中的台词会被说出来，即“会说话的照片”）以及视频编辑。输入最多 9 张图片、3 个视频和 3 个音频，写作 `image_N`、`video_N`、`audio_N`。
 - **宽高比**：该选项会在提示词前加上 `In exactly <比例> aspect ratio`，这是 Muse 最能遵循的写法。
 - **输入**：可以是资源 ID，也可以是 Dify 文件（插件会先上传）：JPEG、PNG、WebP 图片，MP4、MOV、WebM 视频，MP3、WAV、M4A、OGG 音频，每个最大 50 MB。
 - **重复的提示词**：Muse 会记住账号已经做过的内容（跨对话）。在同一账号上再次发送相同的提示词可能被拒绝（`409`），不会生成任何内容。每次请换一种写法，或换一个账号。

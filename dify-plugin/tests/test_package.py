@@ -41,7 +41,7 @@ def test_provider_loads_in_sdk():
 def test_manifest_fields():
     manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text())
     assert manifest["author"] == "useapi" and manifest["name"] == "muse_useapi"
-    assert manifest["version"] == "0.1.0" and USER_AGENT.endswith("/" + manifest["version"])
+    assert manifest["version"] == "0.1.1" and USER_AGENT.endswith("/" + manifest["version"])
     assert manifest["repo"] == "https://github.com/useapi/muse-api"
     assert manifest["network"]["domains"] == ["api.useapi.net"]
     assert manifest["privacy"] == "PRIVACY.md" and (ROOT / "PRIVACY.md").is_file()

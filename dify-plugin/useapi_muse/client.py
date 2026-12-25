@@ -17,7 +17,7 @@ from urllib.parse import quote
 import requests
 
 BASE_URL = "https://api.useapi.net/v1/muse"
-USER_AGENT = "dify-plugin-muse-useapi/0.1.0"
+USER_AGENT = "dify-plugin-muse-useapi/0.1.1"
 
 SETUP_TOKEN_URL = "https://useapi.net/docs/start-here/setup-useapi"
 SETUP_ACCOUNT_URL = "https://useapi.net/docs/start-here/setup-muse"

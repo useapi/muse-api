@@ -130,7 +130,7 @@ def test_headers_and_user_agent():
     Client("user:1-x", session=session).request("GET", "accounts")
     headers = session.calls[0].headers
     assert headers["Authorization"] == "Bearer user:1-x"
-    assert headers["User-Agent"] == USER_AGENT == "dify-plugin-muse-useapi/0.1.0"
+    assert headers["User-Agent"] == USER_AGENT == "dify-plugin-muse-useapi/0.1.1"
     assert session.calls[0].host == "api.useapi.net"
 
 

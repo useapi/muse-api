@@ -1,8 +1,8 @@
 # Meta Muse by useapi.net
 
-**Author:** [useapi](https://useapi.net/?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) · **Version:** 0.1.0 · **Type:** tool · **Source:** https://github.com/useapi/muse-api/tree/main/dify-plugin · **Contact:** support@useapi.net
+**Author:** [useapi](https://useapi.net/?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) · **Version:** 0.1.1 · **Type:** tool · **Source:** https://github.com/useapi/muse-api/tree/main/dify-plugin · **Contact:** support@useapi.net
 
-Use Muse, Meta's AI agent at [muse.ai](https://muse.ai), from Dify [workflows, chatflows](https://docs.dify.ai/en/cloud/use-dify/build/workflow-chatflow) and [agents](https://docs.dify.ai/en/cloud/use-dify/build/new-agent/overview). Make videos of about 10 seconds with sound from text, bring a photo to life and let the person in it speak a line, edit a video with people from your images, make images from text or from up to 9 input images, and chat with the Muse agent, which researches the web, writes documents and code, and makes files for you. Images, videos and documents come back as Dify files.
+Use Muse, Meta's AI agent at [muse.ai](https://muse.ai), from Dify [workflows, chatflows](https://docs.dify.ai/en/cloud/use-dify/build/workflow-chatflow) and [agents](https://docs.dify.ai/en/cloud/use-dify/build/new-agent/overview). Make videos of up to 30 seconds with sound from text, bring a photo to life and let the person in it speak a line, edit a video with people from your images, make images from text or from up to 9 input images, and chat with the Muse agent, which researches the web, writes documents and code, and makes files for you. Images, videos and documents come back as Dify files.
 
 **It runs on your own Muse account, and the free plan works.** Connect several Muse accounts and leave the email empty: useapi.net sends each new job to a healthy account with allowance left and a free job slot, so the weekly allowance of every account adds up. See [Several Muse accounts](#several-muse-accounts).
 
@@ -18,7 +18,7 @@ Muse meters each account weekly. Jobs and chats use the allowance of the account
 | Power | $16/month | 500 million Muse tokens |
 | Maximum | $80/month | 3 billion Muse tokens |
 
-Source: Muse's own plan list (muse.ai, Settings, Upgrade), December 2026, as listed in the useapi.net [Muse setup](https://useapi.net/docs/start-here/setup-muse?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin#usage-limits). Availability can differ by region. On the free plan a video uses 5 to 10 percent of the weekly allowance and an image 0 to 1 percent, but Muse's separate video limit usually comes first, after about 7 to 14 videos a week (our estimate); Meta publishes no per-job cost and no number of videos. **Get Muse account usage** shows how much is used and when it resets. The table shows the Muse plan only. The useapi.net subscription ($15/month) is separate.
+Source: Muse's own plan list (muse.ai, Settings, Upgrade), December 2026, as listed in the useapi.net [Muse setup](https://useapi.net/docs/start-here/setup-muse?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin#usage-limits). Availability can differ by region. On the free plan a 10-second video uses 5 to 10 percent of the weekly allowance, a 30-second video 15 percent or more and an image 0 to 1 percent. The [daily stats](https://useapi.net/docs/account-management/get-stats-daily?type=muse&utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) show what one video uses on every plan, but Muse's separate video limit usually comes first, after about 7 to 14 videos of 10 seconds a week (our estimate); Meta publishes no per-job cost and no number of videos. **Get Muse account usage** shows how much is used and when it resets. The table shows the Muse plan only. The useapi.net subscription ($15/month) is separate.
 
 ## Quick start
 
@@ -76,7 +76,7 @@ Muse is an agent, not a fixed generator: there are no model, resolution or lengt
 | Tool | Result | Inputs |
 |---|---|---|
 | Generate image | One WebP image, about 2 to 2.5 megapixels. Text to image; combine inputs into one scene, edit an image, or restore and colorize an old photo. | Up to 9 images, named `image_1` to `image_9` in the prompt |
-| Generate video | One MP4 of about 10 seconds, about 720p, with sound. Text to video; image to video, where a line written in quotes is spoken (a talking photo); video to video, for example swapping a person for someone from `image_1`. | Up to 9 images, 3 videos and 3 audio files, named `image_N`, `video_N`, `audio_N` |
+| Generate video | One MP4 of up to 30 seconds, about 720p, with sound. Say the length in the prompt: `Make one 30-second video`. Text to video; image to video, where a line written in quotes is spoken (a talking photo); video to video, for example swapping a person for someone from `image_1`. | Up to 9 images, 3 videos and 3 audio files, named `image_N`, `video_N`, `audio_N` |
 | Muse chat | Muse's answer, plus any files it made (images, videos, documents, web apps) | Asset ids and workspace paths, named `image_1`, `video_1`, `audio_1`, `file_1` in order |
 
 - **Aspect ratio.** The "Aspect ratio" option adds `In exactly <ratio> aspect ratio` to the prompt, the wording Muse follows best. Images: 1:1, 16:9, 9:16, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5 or 21:9. Videos: 16:9, 9:16 or 3:4. An image-to-video job keeps the start image's shape unless you ask for a ratio.
@@ -129,8 +129,8 @@ Then ask, for example: "Research three facts about paper boats, write them as a 
 
 ## Waiting and limits
 
-- **Dify's 600-second limit.** A Dify plugin call ends after 600 seconds (`PLUGIN_MAX_EXECUTION_TIMEOUT`). So the generation tools submit the job, poll it every 10 seconds and return after 120 seconds for images and 180 for videos by default. If the job is not done, they return its `jobid`: call **Get job status** with it. In a workflow you can raise "Maximum wait" up to 420 seconds. The job keeps running after the call returns, and job records are kept for 7 days.
-- **Timing.** In useapi.net's tests an image took 20 to 60 seconds and a video 60 to 140. A chat answer depends on what Muse does; a running answer comes back with its `chat_id` for **Get Muse chat**.
+- **Dify's 600-second limit.** A Dify plugin call ends after 600 seconds (`PLUGIN_MAX_EXECUTION_TIMEOUT`). So the generation tools submit the job, poll it every 10 seconds and return after 120 seconds for images and 180 for videos by default. If the job is not done, they return its `jobid`: call **Get job status** with it. In a workflow you can raise "Maximum wait" up to 420 seconds, which is long enough for most 30-second videos. The job keeps running after the call returns, and job records are kept for 7 days.
+- **Timing.** In useapi.net's tests an image took 20 to 60 seconds, a 10-second video 60 to 140 and a 30-second video about 4 minutes. A chat answer depends on what Muse does; a running answer comes back with its `chat_id` for **Get Muse chat**.
 - **Job slots.** Each Muse account runs at most `maxJobs` jobs at once (10 by default, 1 to 50, set at useapi.net). Chats and uploads take no slot.
 - **Video limit.** Besides the weekly allowance, Muse limits the videos an account makes over the last 7 days. Video jobs then skip that account until the time Muse gives; image jobs still work.
 - **Permission requests.** Before some actions, such as sharing information with a website, the agent asks. The chat returns `waiting_for_approval` with an `approval_id`: answer with **Answer a Muse permission request** before it expires. The plugin answers once (`allow_once`) or denies (`deny`); to allow a site for good, answer "always" in muse.ai.
@@ -181,7 +181,7 @@ The tool YAML and Python stubs are generated from `dev/specs.py`, the single sou
 python dev/gen_tools.py                 # writes tools/*.yaml, tools/*.py and the provider YAML
 python -m pytest                        # every tool against a mocked HTTP layer
 python dev/routing_check.py             # live 401 check of every read-only endpoint with a fake token
-dify plugin package . -o muse_useapi-0.1.0.difypkg
+dify plugin package . -o muse_useapi-0.1.1.difypkg
 ```
 
 `dev/` and `tests/` are left out of the package by `.difyignore`.
