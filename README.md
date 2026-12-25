@@ -12,7 +12,7 @@ Demo on YouTube: [Meta Muse API Demo: Images, Talking Photos, Video with Sound, 
 
 - December 24: videos of up to 30 seconds from one request. Say the length in the prompt: [how to ask for a longer video](https://useapi.net/docs/api-muse-v1/post-muse-jobs-video?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api#ask-for-a-longer-video), [three sample videos with their prompts](https://useapi.net/blog/261224m?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api).
 
-[![A frame of a 30-second Christmas film made with one request to the Muse API: a rider on a white reindeer and a blue-violet creature](https://media.useapi.net/blog/2026-12-24-muse-30-second-videos/muse-video-2-great-christmas-heist-30s-720p-poster.jpg)](https://useapi.net/blog/261224m?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api)
+[<img src="https://media.useapi.net/blog/2026-12-24-muse-30-second-videos/muse-video-2-cat-press-conference-30s-720p-poster.jpg" width="300" alt="A frame of a 30-second film made with one request to the Muse API: an orange cat in a navy suit at a press conference, a golden Christmas star on his head">](https://useapi.net/blog/261224m?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api)
 
 | Example | What it does | Tutorial | Tutorial date |
 |---|---|---|---|
