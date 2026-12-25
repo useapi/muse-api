@@ -4,27 +4,25 @@
 
 - **Author**: useapi
 - **Plugin name**: muse_useapi
-- **Version**: 0.1.0
+- **Version**: 0.1.1
 - **Source repository**: https://github.com/useapi/muse-api/tree/main/dify-plugin
 - **Contact**: support@useapi.net
 
 ## Submission type
 
-- [x] New plugin
-- [ ] Version update
+- [ ] New plugin
+- [x] Version update
 
 ## What changed
 
-New tool plugin for Muse, Meta's AI agent at muse.ai, through the useapi.net Muse API. 13 tools:
+Muse now makes videos of up to 30 seconds in one request. The length is said in the prompt, so no parameter changes. The plugin's texts still said "about 10 seconds", so an agent never asked for a longer video.
 
-- Generate video: one video of up to 30 seconds with sound (the length goes into the prompt), from text, from a photo (a line written in quotes is spoken, a talking photo), or from a video to edit, with up to 9 input images, 3 videos and 3 audio files.
-- Generate image: text to image, or image to image from up to 9 input images (combine, edit, restore and colorize old photos).
-- The Muse agent: start or continue a chat, read it, answer its permission requests, list chats.
-- Jobs, uploads, the Muse Library (list and download files) and accounts with their weekly usage.
+- **Generate video**: the tool description, the prompt help and the description for the agent say up to 30 seconds and how to ask for it ("Make one 30-second video"), in English, Simplified Chinese, Japanese and Brazilian Portuguese.
+- The plugin description, README, localized READMEs and changelog say the same, with the weekly usage of a 10-second and a 30-second video and current Muse plan prices.
 
-Results come back as text, JSON, workflow variables and Dify files. The interface is in English, Simplified Chinese, Japanese and Brazilian Portuguese.
+No breaking changes: the plugin id, the 13 tools with their parameters and output variables, the credentials, `network.domains` and the dependencies are unchanged. The only code change is the version in the User-Agent header.
 
-useapi.net is not affiliated with Meta; this is stated in the plugin description, README and PRIVACY.md. The plugin itself is free. It requires external services, disclosed in the description and README: a useapi.net subscription ($15/month) and the user's own Muse account at muse.ai (the free plan works; Muse is available in the US, Canada, Japan, Singapore and Australia, as of November 25, 2026). The README shows Meta's Muse plans (Free, Power $20/month, Maximum $100/month) and their weekly allowances, with the source and date.
+useapi.net is not affiliated with Meta; this is stated in the plugin description, README and PRIVACY.md. The plugin itself is free. It requires external services, disclosed in the description and README: a useapi.net subscription ($15/month) and the user's own Muse account at muse.ai (the free plan works).
 
 ## Risk level
 
@@ -32,7 +30,7 @@ useapi.net is not affiliated with Meta; this is stated in the plugin description
 - [x] Medium risk
 - [ ] High risk
 
-Medium: the plugin sends user content (prompts, chat messages and uploaded images, videos and audio) to an external service, performs write actions there (generations and chat turns that use the user's weekly Muse allowance, uploads, answers to the agent's permission requests), and downloads the generated files. Every request, downloads included, goes to one fixed HTTPS API, `api.useapi.net`, declared in `manifest.yaml` `network.domains`.
+Same as 0.1.0. Medium: the plugin sends user content (prompts, chat messages and uploaded images, videos and audio) to an external service, performs write actions there (generations and chat turns that use the user's weekly Muse allowance, uploads, answers to the agent's permission requests), and downloads the generated files. Every request, downloads included, goes to one fixed HTTPS API, `api.useapi.net`, declared in `manifest.yaml` `network.domains`.
 
 ## Required checks
 
@@ -59,22 +57,16 @@ Medium: the plugin sends user content (prompts, chat messages and uploaded image
 ## Local validation
 
 ```
-python -m pytest                                    # 193 passed: every tool with a mocked HTTP layer, SDK loading of all YAML and tool classes, i18n completeness, agent safety
+python -m pytest                                    # 200 passed: every tool with a mocked HTTP layer, SDK loading of all YAML and tool classes, i18n completeness, agent safety
 ruff check .                                        # All checks passed
-python dev/routing_check.py                         # 8/8 read-only endpoints answer 401 to a fake token (routes exist)
 dify plugin package ./dify-plugin                   # plugin packaged successfully
 python3 validator/validate-difypkg.py <pkg>         # dify-marketplace-toolkit: 0 blocking failures (review warnings explained in Security and privacy notes)
-python3 validator/test-plugin-install.py -d <dir>   # Plugin test result: success
 ```
 
 ## Reviewer notes
 
-This is a tool plugin, not a model provider or a plain gateway. It does not resell a model API:
+The package replaces 0.1.0 in the directory, so only the latest version stays. The manifest declares `tags` (videos, image).
 
-- It drives the user's own Muse account at muse.ai, Meta's consumer agent, and runs on that account's plan (the free plan works). Jobs and chats use the account's weekly Muse allowance; nothing is billed per call.
-- What it covers is not in an official API. As of November 26, 2026, Meta's Model API sells the Muse Image model ($0.01 per image, dev.meta.ai pricing page) and text models, but it has no video generation and no API for the Muse agent at muse.ai, where the videos, the talking photos and the agent's research and documents are made.
-- Users can connect several Muse accounts. With the email left empty, useapi.net sends each job to a healthy account with allowance left and a free job slot, and skips an account that reached Muse's 24-hour video limit, so the weekly allowance of every account adds up.
+No migration needed: existing workflows and agents keep working.
 
-Brand: "Muse" is a Meta product name. The label names the provider ("Meta Muse by useapi.net"), the description says "Third-party API by useapi.net, not affiliated with Meta", and the icon is our own paper-boat logo, not Meta's. We already publish `useapi/notebooklm_useapi` (merged in #3410) and `useapi/google_flow_useapi` (merged in #3959) with the same approach.
-
-Testing: 0.1.0 was tested on Dify Cloud on 2026-11-26 in an agent app (gpt-5): local package install, credential validation (Save checks the token with GET /accounts), "List Muse accounts" (2 accounts, both OK), "Generate image" (completed, the image attached as a file) and "Generate video" (completed, a 4.9 MB MP4 attached as a file). The handler code was also run directly against the live API the same day (image 42 s, video 63 s), and 200 offline tests pass. Note: in the Legacy Agent "Debug & Preview" pane, Dify's front end logged `TypeError: Cannot use 'in' operator to search for 'transferMethod'` while rendering a returned file; the app Logs show the files attached correctly. Not tested on a self-hosted Community Edition instance.
+Limitation: 0.1.0 was tested on Dify Cloud on 2026-11-26. 0.1.1 changes texts only and was checked with the local suite and the toolkit validators. It was not run on Dify Cloud or on a self-hosted Community Edition instance. 30-second videos were made with the same API request the plugin sends (`POST /jobs/video`) on 2026-12-24.
