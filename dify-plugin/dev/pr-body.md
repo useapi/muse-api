@@ -61,6 +61,7 @@ python -m pytest                                    # 200 passed: every tool wit
 ruff check .                                        # All checks passed
 dify plugin package ./dify-plugin                   # plugin packaged successfully
 python3 validator/validate-difypkg.py <pkg>         # dify-marketplace-toolkit: 0 blocking failures (review warnings explained in Security and privacy notes)
+python3 validator/test-plugin-install.py -d <dir>   # Plugin test result: success
 ```
 
 ## Reviewer notes
@@ -69,4 +70,4 @@ The package replaces 0.1.0 in the directory, so only the latest version stays. T
 
 No migration needed: existing workflows and agents keep working.
 
-Limitation: 0.1.0 was tested on Dify Cloud on 2026-11-26. 0.1.1 changes texts only and was checked with the local suite and the toolkit validators. It was not run on Dify Cloud or on a self-hosted Community Edition instance. 30-second videos were made with the same API request the plugin sends (`POST /jobs/video`) on 2026-12-24.
+Limitation: 0.1.0 was tested on Dify Cloud on 2026-11-26. 0.1.1 changes texts only and was checked with the local suite, the toolkit validators and the install test. It was not run on Dify Cloud or on a self-hosted Community Edition instance. 30-second videos were made with the same API request the plugin sends (`POST /jobs/video`) on 2026-12-24.
