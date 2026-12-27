@@ -22,12 +22,13 @@ How many videos you get depends on your Muse plan. The [daily stats](https://use
 
 | Muse plan | Price a month | One video uses, on average | 10-second videos a week, about |
 |---|---|---|---|
-| Free | $0 | 5.1% of the week | 7 to 14 |
+| Free | $0 | 5.1% of the week | 12 |
 | Power | $16 | 0.9% of the week | 47 to 70 |
 | Maximum | $80 | 0.15% of the week | 400 to 450 |
 
 - The percentages are from the daily stats of December 24, 2026. The same page shows yesterday's success rate and the average time per video.
 - A longer video uses more. On the Free plan a 10-second video usually uses 5 to 10 percent of the week and a 30-second video 15 percent or more.
+- On the Free plan the limit goes by seconds of video: about 120 seconds a week, so four videos of 30 seconds or twelve of 10 seconds.
 - The videos a week are our estimate, Muse publishes no number. Its separate [video limit](https://useapi.net/docs/api-muse-v1/post-muse-jobs-video?utm_source=github.com&utm_medium=referral&utm_campaign=muse-api#video-limit) for the last 7 days usually comes before the week is used up.
 - An image uses up to 1 percent of the week on the Free plan.
 - A 30-second video takes about 4 minutes to make. A job has up to 30 minutes to finish, so a slow one is not cut off.
